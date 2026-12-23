@@ -32,10 +32,11 @@ button{cursor:pointer}
 <style>
 #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .lg-l .sw{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none}.lg-l .sw.t{top:0;height:150px}.lg-l .sw.b{bottom:0;height:120px}
-.lg-l{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#121318 0%,rgba(14,14,16,.9) 45%,rgba(14,14,16,.6) 78%,rgba(14,14,16,.45) 100%),url(img/login.jpg) right center/cover no-repeat,#0E0E10;border-right:6px solid var(--gold);color:#F3F3F5;padding:48px clamp(24px,5vw,72px) 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
-.lg-mx{width:min(340px,82%);height:auto}
+.lg-l{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#121318 0%,rgba(14,14,16,.9) 45%,rgba(14,14,16,.6) 78%,rgba(14,14,16,.45) 100%),url(img/login.jpg) right center/cover no-repeat,#0E0E10;border-right:6px solid var(--gold);color:#F3F3F5;padding:40px clamp(24px,5vw,72px) 140px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:28px}
+.lg-top,.lg-bot{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.lg-mx{width:min(300px,78%);height:auto}
 .lg-div{width:min(420px,80%);height:2px;background:linear-gradient(90deg,transparent,#F2C75C,transparent)}
-.lg-f5{width:min(350px,84%);height:auto}
+.lg-f5{width:min(300px,78%);height:auto}
 .lg-l .tag{font-style:italic;font-size:20px;color:#E9E9EC;max-width:none;position:relative;padding-bottom:12px}
 .lg-l .tag::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#F2C75C,transparent)}
 .lg-l h1 span{color:#F5C542}
@@ -110,9 +111,12 @@ textarea.in{min-height:90px;resize:vertical}
       <path d="M0 120 L0 70 C 220 20, 520 55, 800 0 L800 120 Z" fill="url(#gRed)" opacity=".9"/>
       <path d="M0 85 C 240 30, 540 70, 800 12" stroke="url(#gGold)" stroke-width="5" fill="none"/>
     </svg>
+    <div class="lg-top">
     <img class="lg-mx" src="img/mx_t.png" alt="MatarazzoX Tecnologia" width="760" height="349">
     <div class="lg-div"></div>
     <img class="lg-f5" src="img/f5_dark.png" alt="Nova F5 Telecom" width="760" height="411">
+    </div>
+    <div class="lg-bot">
     <h1>Gestão de serviços de <span>segurança</span> eletrônica</h1>
     <p class="tag">Tecnologia que protege você!</p>
     <ul class="srv">
@@ -121,6 +125,7 @@ textarea.in{min-height:90px;resize:vertical}
       <li><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Automação</li>
       <li><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>Redes</li>
     </ul>
+    </div>
   </div>
   <div class="lg-r">
     <form class="lg-card" id="lgForm">
