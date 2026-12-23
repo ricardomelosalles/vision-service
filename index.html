@@ -57,6 +57,10 @@ button{cursor:pointer}
 .lk2 .par{font-size:12px;font-weight:500;color:#9EA2AA}
 .side .lk2 .mx{height:auto;width:100%;max-width:224px}
 .side .lk2 .f5c img{height:30px}
+.sb-lk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 4px 4px;margin-bottom:10px}
+.sb-mx{width:82%;max-width:170px;height:auto;display:block}
+.sb-f5{width:80%;max-width:165px;height:auto;display:block}
+.sb-div{width:80%;height:2px;background:linear-gradient(90deg,transparent,#F2C75C,transparent)}
 .lk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
 .lg{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 .lk svg{width:1.7em;height:1.7em;flex:none}
@@ -555,7 +559,7 @@ function side(){
  const p=PERFIS.find(x=>x.id===me);
  const cnt={orcs:me==='filial'?scope().filter(t=>t.orc?.st==='pendente').length:me==='regional'?scope().filter(t=>t.orc?.st==='pendente').length:S.tickets.filter(t=>t.orc?.st==='pendente').length,
   aprov:scope().filter(t=>t.orc?.st==='pendente').length,fila:S.tickets.filter(t=>!['concluida','recusado'].includes(t.st)).length,minhas:scope().filter(t=>t.st!=='concluida').length};
- $('#side').innerHTML=`<div class="brand"><span class="lk2 stk"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="par">em parceria com</span><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span></div>`+
+ $('#side').innerHTML=`<div class="sb-lk"><img class="sb-mx" src="img/mx_t.png" alt="MatarazzoX Tecnologia" width="760" height="349"><span class="sb-div"></span><img class="sb-f5" src="img/f5_dark.png" alt="Nova F5 Telecom" width="760" height="411"></div>`+
  NAV[me].map(([k,l,i])=>`<button class="nav${view===k?' on':''}" data-v="${k}">${ico(i)}<span class="lb">${l}</span>${cnt[k]?`<span class="n">${cnt[k]}</span>`:''}</button>`).join('')+
  `<div class="who"><b>${p.nome}</b>${p.sub}<button id="sair">Trocar perfil</button></div>`;
  $('#meBox').innerHTML=`<span class="av">${p.ini}</span><div><b>${esc(p.nome)}</b><span>${esc(p.sub)}</span></div>`;
