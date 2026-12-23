@@ -1,14 +1,14 @@
 {
-  "name": "Matarazo e F5 Serviços – Gestão de serviços de segurança eletrônica",
-  "short_name": "Matarazo F5",
+  "name": "MatarazzoX e Nova F5 – Gestão de serviços de segurança eletrônica",
+  "short_name": "MatarazzoX F5",
   "description": "Chamados, orçamentos, ordens de serviço e visitas técnicas de segurança eletrônica.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#141216",
-  "theme_color": "#141216",
+  "background_color": "#0E0E10",
+  "theme_color": "#0E0E10",
   "icons": [
     {
       "src": "icons/icon-192.png",

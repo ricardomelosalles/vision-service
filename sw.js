@@ -1,6 +1,6 @@
 // Vision Service – service worker do protótipo
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const VERSAO = 'vs-v8';
+const VERSAO = 'vs-v9';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'img/login.jpg', 'img/mx.jpg', 'img/f5.jpg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
