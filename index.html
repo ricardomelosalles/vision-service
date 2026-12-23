@@ -734,7 +734,7 @@ const catBy=c=>S.cat.find(x=>x[0].toLowerCase()===String(c).trim().toLowerCase()
 
 V.os=()=>{
  const dono=me==='dono';
- return `<div class="h"><div><h1>Ordens de serviço</h1><p>${dono?'Emita, consulte e acompanhe as O.S. de todos os clientes.':'O.S. emitidas para a Filial 245.'}</p></div>${dono?`<div class="act"><button class="btn p" data-osnova>${ico('plus',18)} Nova O.S.</button></div>`:''}</div>
+ return `<div class="h"><div><h1>Ordens de serviço</h1><p>${dono?'Emita, consulte e acompanhe as O.S. de todos os clientes.':'O.S. emitidas para a Filial 245.'}</p></div>${dono?`<div class="act"><button class="btn o" data-osimp>Importar planilha</button><button class="btn p" data-osnova>${ico('plus',18)} Nova O.S.</button></div>`:''}</div>
  <div class="filters"><input class="in" id="osBusca" placeholder="Buscar por número, filial ou equipamento" value="${esc(osBusca)}" style="flex:1 1 240px;min-height:44px" aria-label="Buscar O.S."><select id="osFiltro" aria-label="Situação">${['Todas','Aberta','Em execução','Concluída'].map(x=>`<option${x===osFiltro?' selected':''}>${x}</option>`).join('')}</select></div>
  <div class="box" id="osLista">${osLista()}</div>
  ${dono?`<p class="hint">As O.S. criadas neste protótipo ficam salvas neste navegador. <button class="btn g" id="osReset" style="min-height:36px;padding:4px 12px;margin-left:6px">Restaurar exemplo</button></p>`:''}`;
@@ -746,7 +746,7 @@ function osLista(){
  if(q)a=a.filter(o=>[osNum(o),o.cli,fil(o.cli).nome,o.equip,o.tec,o.sol].join(' ').toLowerCase().includes(q));
  a=[...a].sort((x,y)=>y.n-x.n);
  if(!a.length)return '<p class="empty">Nenhuma O.S. encontrada.</p>';
- return `<div class="scroll"><table class="stack"><thead><tr><th>Nº</th><th>Data</th><th>Cliente / filial</th><th>Equipamento</th><th>Técnico</th><th>Total</th><th>Situação</th></tr></thead><tbody>${a.map(o=>`<tr class="click" data-os="${o.n}"><td data-l="Nº"><b>${osNum(o)}</b></td><td data-l="Data"><span class="nw">${fd(o.data)}</span></td><td data-l="Cliente / filial"><span class="nw">${esc(o.cli)}</span> – ${esc(fil(o.cli).nome)}</td><td data-l="Equipamento">${esc(o.equip)}</td><td data-l="Técnico">${esc(o.tec)}</td><td data-l="Total"><span class="money">${brl(osTot(o))}</span></td><td data-l="Situação"><span class="pill ${OSST[o.st]}">${o.st}</span></td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Nº</th><th>Data</th><th>Cliente / filial</th><th>Equipamento</th><th>Técnico</th><th>Total</th><th>Situação</th></tr></thead><tbody>${a.map(o=>`<tr class="click" data-os="${o.n}"><td data-l="Nº"><b>${osNum(o)}</b>${o.imp?' <span class="pill p-gry">importada</span>':''}</td><td data-l="Data"><span class="nw">${fd(o.data)}</span></td><td data-l="Cliente / filial"><span class="nw">${esc(o.cli)}</span> – ${esc(fil(o.cli).nome)}</td><td data-l="Equipamento">${esc(o.equip)}</td><td data-l="Técnico">${esc(o.tec)}</td><td data-l="Total"><span class="money">${brl(osTot(o))}</span></td><td data-l="Situação"><span class="pill ${OSST[o.st]}">${o.st}</span></td></tr>`).join('')}</tbody></table></div>`;
 }
 
 V.osnova=()=>{
@@ -823,9 +823,10 @@ V.osver=()=>{
    <div><span>Situação</span><b><span class="pill ${OSST[o.st]}">${o.st}</span></b></div>
    <div><span>Garantia</span><b>${esc(o.gar)}</b></div>
   </div>
+  ${o.imp?'<p class="hint" style="margin:-6px 0 14px">O.S. importada do sistema anterior.</p>':''}
   <div class="tx"><span>Equipamento</span><p>${esc(o.equip)||'–'}</p></div>
   <div class="tx"><span>Defeito relatado</span><p>${esc(o.defeito)||'–'}</p></div>
-  <div class="tx"><span>Serviço executado</span><p>${esc(o.servico)||'Em andamento.'}</p></div>
+  <div class="tx"><span>Serviço executado</span><p>${esc(o.servico)||(o.st==='Concluída'?'–':'Em andamento.')}</p></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Descrição</th><th>Qtd.</th><th>Valor unit.</th><th class="tr">Total</th></tr></thead><tbody>${o.itens.map(i=>`<tr><td data-l="Código"><b>${esc(i[0])||'–'}</b></td><td data-l="Descrição">${esc(i[1])}</td><td data-l="Qtd.">${String(i[3]).replace('.',',')} ${esc(i[2])}</td><td data-l="Valor unit."><span class="nw">${brl(i[4])}</span></td><td data-l="Total" class="tr"><span class="money">${brl(i[3]*i[4])}</span></td></tr>`).join('')}</tbody></table></div>
   <div class="tots"><span>Peças e materiais</span><b>${brl(pr.reduce((a,i)=>a+i[3]*i[4],0))}</b><span>Serviços</span><b>${brl(sv.reduce((a,i)=>a+i[3]*i[4],0))}</b>${o.descV?`<span>Desconto</span><b>− ${brl(o.descV)}</b>`:''}<span class="g">Total</span><b class="g">${brl(osTot(o))}</b></div>
   <div class="sigs"><div>${o.ass?`<img src="${o.ass}" alt="Assinatura de ${esc(o.assNome||'cliente')}">`:'<div class="vz"></div>'}<div class="ln">${esc(o.assNome)||'Cliente'}<br>Assinatura do cliente</div></div><div><div class="vz"></div><div class="ln">${esc(o.tec)}<br>Técnico responsável</div></div></div>
@@ -847,9 +848,117 @@ V.catalogo=()=>{
  <div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Descrição</th><th>Unid.</th><th>Preço (R$)</th><th></th></tr></thead><tbody>${S.cat.map((c,i)=>`<tr><td data-l="Código"><b>${esc(c[0])}</b></td><td data-l="Descrição">${esc(c[1])}</td><td data-l="Unid.">${esc(c[2])}</td><td data-l="Preço (R$)"><input class="in" type="number" min="0" step="0.01" value="${c[3]}" data-catpr="${i}" aria-label="Preço de ${esc(c[1])}" style="max-width:140px;padding:8px 10px"></td><td data-l=""><button class="btn g" data-catrm="${i}" style="min-height:40px;padding:6px 12px">Remover</button></td></tr>`).join('')}</tbody></table></div></div>`;
 };
 
+/* ===== IMPORTAR O.S. ===== */
+const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const loadXLSX=()=>window.XLSX?Promise.resolve():new Promise((ok,er)=>{const sc=document.createElement('script');sc.src=XLSX_URL;sc.onload=ok;sc.onerror=()=>er(new Error('xlsx'));document.head.appendChild(sc)});
+const nrm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const COLS={n:['numero','numeroos','numerodaos','os','nos','no','n','ordem','ordemdeservico','nordem','numos'],data:['data','dataemissao','emissao','dataabertura','datadaos','dataos','dtemissao','dtabertura','dt'],
+ cli:['cliente','filial','unidade','codigofilial','codfilial','loja','local','empresa'],tec:['tecnico','responsavel','tecnicoresponsavel','executante'],tipo:['tipo','tipodeservico','tiposervico','natureza'],
+ st:['situacao','status','estado','andamento'],equip:['equipamento','equip','aparelho'],defeito:['defeito','defeitorelatado','problema','reclamacao','ocorrencia'],servico:['servico','servicoexecutado','solucao','servicorealizado','laudo'],
+ icod:['codigo','codigoitem','codproduto','cod','codigoproduto','sku','coditem'],ides:['descricao','descricaoitem','produto','item','produtoservico','descricaoproduto'],iqt:['quantidade','qtd','qtde','quant','qt'],
+ ivu:['valorunitario','vlunit','vlunitario','unitario','preco','valorunit','precounitario','precounit'],itot:['total','valortotal','valor','totalos','vltotal','totalgeral'],gar:['garantia'],un:['unidade de medida','un','und','unid','unidademedida'].map(nrm)};
+const parseNum=v=>{if(typeof v==='number')return v;let t=String(v??'').replace(/[^\d,.\-]/g,'');if(!t)return NaN;if(t.includes(',')&&t.lastIndexOf(',')>t.lastIndexOf('.'))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/,/g,'');return parseFloat(t)};
+const parseData=v=>{if(v instanceof Date&&!isNaN(v))return `${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}`;
+ if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`}
+ const t=String(v??'').trim();let m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return `${y}-${pad(+m[2])}-${pad(+m[1])}`}
+ m=t.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[1]}-${m[2]}-${m[3]}`:''};
+const parseSt=v=>{const t=nrm(v);return /concl|fech|finaliz|encerr|baixad/.test(t)?'Concluída':/exec|andam|atend/.test(t)?'Em execução':'Aberta'};
+function parseCSV(txt){
+ const first=txt.split(/\r?\n/)[0]||'',sep=[';',',','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"')q=true;else if(c===sep){row.push(cell);cell=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(x=>String(x).trim()));
+}
+async function lerArquivo(f){
+ const nome=f.name.toLowerCase();
+ if(/\.(xlsx|xlsm|xls|ods)$/.test(nome)){await loadXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})}
+ const buf=await f.arrayBuffer();let txt=new TextDecoder('utf-8').decode(buf);if(txt.includes('\ufffd'))txt=new TextDecoder('windows-1252').decode(buf);
+ return parseCSV(txt.replace(/^\ufeff/,''));
+}
+function montarImport(rows){
+ const avisos=[];
+ let hi=rows.findIndex(r=>r.filter(x=>Object.values(COLS).some(l=>l.includes(nrm(x)))).length>=2);
+ if(hi<0)return {erro:'Não encontrei a linha de títulos das colunas. A primeira linha precisa ter nomes como Número, Data, Cliente, Descrição, Valor.'};
+ const head=rows[hi].map(nrm),col={};
+ for(const[k,l]of Object.entries(COLS)){const i=head.findIndex(h=>l.includes(h));if(i>=0)col[k]=i}
+ if(col.n===undefined)return {erro:'Falta a coluna com o número da O.S. (ex.: "Número" ou "OS").'};
+ if(col.ides===undefined&&col.itot===undefined&&col.ivu===undefined)return {erro:'Falta uma coluna de itens ou de valor (ex.: "Descrição" e "Valor unitário", ou "Total").'};
+ const get=(r,k)=>col[k]===undefined?'':r[col[k]];
+ const mapa=new Map();
+ rows.slice(hi+1).forEach((r,ix)=>{
+  const nn=parseInt(String(get(r,'n')).replace(/\D/g,''),10);if(!nn){if(r.some(x=>String(x).trim()))avisos.push(`Linha ${hi+ix+2}: sem número de O.S., ignorada.`);return}
+  let o=mapa.get(nn);
+  if(!o){o={n:nn,data:parseData(get(r,'data'))||hoje(),cliTxt:String(get(r,'cli')).trim(),tec:String(get(r,'tec')).trim(),tipo:String(get(r,'tipo')).trim()||'Corretiva',st:parseSt(get(r,'st')),equip:String(get(r,'equip')).trim(),defeito:String(get(r,'defeito')).trim(),servico:String(get(r,'servico')).trim(),gar:String(get(r,'gar')).trim()||'90 dias',itens:[],totInf:NaN,descV:0,assNome:'',ass:null,sol:'',imp:true};mapa.set(nn,o)}
+  const cod=String(get(r,'icod')).trim().toUpperCase(),ds=String(get(r,'ides')).trim(),cat=cod&&catBy(cod);
+  let q=parseNum(get(r,'iqt'));if(!(q>0))q=1;let vu=parseNum(get(r,'ivu'));const tl=parseNum(get(r,'itot'));
+  if(!(vu>=0)&&tl>0&&(ds||cod))vu=tl/q;
+  if(ds||cod){if(!(vu>=0)&&cat)vu=cat[3];o.itens.push([cod,ds||(cat?cat[1]:'Item '+cod),String(get(r,'un')).trim()||(cat?cat[2]:'un'),q,vu>=0?vu:0])}
+  else if(tl>0)o.totInf=tl;
+ });
+ const lista=[...mapa.values()];
+ lista.forEach(o=>{if(!o.itens.length)o.itens.push(['','Serviço (valor importado)','un',1,o.totInf>0?o.totInf:0]);
+  const t=o.cliTxt,tn=nrm(t);
+  const f=FILIAIS.find(x=>nrm(x.cod)===tn)||FILIAIS.find(x=>tn&&(nrm(x.nome)===tn||tn.includes(nrm(x.nome))||nrm(x.cod+x.nome)===tn));
+  o.cli=f?f.cod:'';o.cliNovo=!f&&!!t;o.dup=S.os.some(x=>x.n===o.n);
+  o.tecNovo=!!o.tec&&!TECS.some(x=>nrm(x.n)===nrm(o.tec));if(!o.tec)o.tec=TECS[0].n});
+ return {lista,avisos,colunas:Object.keys(col)};
+}
+const MODELO_CSV='\ufeffNúmero;Data;Cliente;Técnico;Tipo;Situação;Equipamento;Defeito;Serviço;Código;Descrição;Quantidade;Valor unitário;Garantia\n85;10/11/2026;245;Paulo Mendes;Corretiva;Concluída;NVR sala CFTV;Sem gravação;Troca do HD;G003;HD 4TB para CFTV;1;780,00;90 dias\n85;10/11/2026;245;Paulo Mendes;Corretiva;Concluída;NVR sala CFTV;Sem gravação;Troca do HD;S001;Mão de obra técnica;2;120,00;90 dias\n86;14/11/2026;Clínica Boa Vista;André Lima;Instalação;Concluída;Câmeras recepção;;Instalação de 2 câmeras;C001;Câmera IP dome 4MP;2;540,00;180 dias\n';
+let impDados=null;
+function abrirImport(){
+ impDados=null;
+ modal('Importar ordens de serviço',`<p style="margin:0 0 12px">Traga as O.S. do sistema anterior a partir de uma planilha <b>Excel (.xlsx)</b> ou <b>CSV</b>.</p>
+ <div class="box" style="margin:0 0 14px;background:#F7F8FA"><p style="margin:0 0 6px;font-weight:600">Como a planilha deve estar</p><ul style="margin:0;padding-left:20px;color:var(--soft);font-size:14px">
+ <li>Uma linha para cada item da O.S. (O.S. com 3 itens = 3 linhas com o mesmo número).</li>
+ <li>Colunas reconhecidas: Número, Data, Cliente, Técnico, Tipo, Situação, Equipamento, Defeito, Serviço, Código, Descrição, Quantidade, Valor unitário, Total e Garantia.</li>
+ <li>Só o número é obrigatório, mais a descrição com valor ou o total da O.S.</li></ul>
+ <button type="button" class="btn o" id="impModelo" style="margin-top:12px">Baixar planilha modelo</button></div>
+ <label class="drop" for="impArq">Escolher arquivo<small>.xlsx, .xls ou .csv</small></label><input type="file" id="impArq" class="hide" accept=".xlsx,.xls,.xlsm,.ods,.csv,text/csv">
+ <div id="impPrev" style="margin-top:14px"></div>`,`<button class="btn g" data-close>Cancelar</button><button class="btn p hide" id="impOk">Importar</button>`);
+}
+function mostrarPrev(r){
+ const box=$('#impPrev'),ok=$('#impOk');if(!box||!ok)return;
+ if(r.erro){box.innerHTML=`<p class="pill p-red" style="white-space:normal;padding:10px 12px">${esc(r.erro)}</p>`;ok.classList.add('hide');return}
+ const novos=r.lista.filter(o=>!o.dup),dups=r.lista.length-novos.length,cliN=[...new Set(novos.filter(o=>o.cliNovo).map(o=>o.cliTxt))],tecN=[...new Set(novos.filter(o=>o.tecNovo).map(o=>o.tec))],semCli=novos.filter(o=>!o.cli&&!o.cliNovo).length;
+ const tot=novos.reduce((a,o)=>a+osTot(o),0);
+ box.innerHTML=`<div class="kpis" style="margin-bottom:12px">${kpi('O.S. para importar',novos.length,'g','os')}${kpi('Valor total',brl0(tot),'b','money')}</div>
+ ${dups?`<p class="hint">• ${dups===1?'1 O.S. já existe com o mesmo número e será ignorada':dups+' O.S. já existem com o mesmo número e serão ignoradas'}.</p>`:''}
+ ${cliN.length?`<p class="hint">• ${cliN.length===1?'Cliente novo que será cadastrado':'Clientes novos que serão cadastrados'}: ${cliN.map(esc).join(', ')}.</p>`:''}
+ ${semCli?`<p class="hint">• ${semCli} O.S. sem cliente na planilha ${semCli===1?'ficará':'ficarão'} como “Cliente não informado”.</p>`:''}
+ ${tecN.length?`<p class="hint">• ${tecN.length===1?'Técnico novo que será cadastrado':'Técnicos novos que serão cadastrados'}: ${tecN.map(esc).join(', ')}.</p>`:''}
+ ${r.avisos.slice(0,5).map(a=>`<p class="hint">• ${esc(a)}</p>`).join('')}
+ <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Situação</th></tr></thead><tbody>${r.lista.slice(0,30).map(o=>`<tr><td data-l="Nº"><b>${String(o.n).padStart(4,'0')}</b>${o.dup?' <span class="pill p-gry">já existe</span>':''}</td><td data-l="Data"><span class="nw">${fd(o.data)}</span></td><td data-l="Cliente">${esc(o.cli?fil(o.cli).nome:(o.cliTxt||'Não informado'))}${o.cliNovo?' <span class="pill p-blu">novo</span>':''}</td><td data-l="Itens">${o.itens.length}</td><td data-l="Total"><span class="money">${brl(osTot(o))}</span></td><td data-l="Situação"><span class="pill ${OSST[o.st]}">${o.st}</span></td></tr>`).join('')}</tbody></table></div>
+ ${r.lista.length>30?`<p class="hint">Mostrando 30 de ${r.lista.length}.</p>`:''}`;
+ ok.textContent=`Importar ${novos.length} O.S.`;ok.classList.toggle('hide',!novos.length);
+}
+function confirmarImport(){
+ if(!impDados?.lista)return;
+ let k=0,cn=0;const cria={};
+ impDados.lista.filter(o=>!o.dup).forEach(o=>{
+  if(!o.cli){const nome=o.cliTxt||'Cliente não informado';if(!cria[nome]){let c;do{c='I'+String(++cn).padStart(2,'0')}while(FILIAIS.some(f=>f.cod===c));FILIAIS.push({cod:c,nome,uf:'RN',cli:'Outros'});cria[nome]=c}o.cli=cria[nome]}
+  if(o.tecNovo&&!TECS.some(x=>nrm(x.n)===nrm(o.tec)))TECS.push({n:o.tec,e:'Importado'});
+  const{cliTxt,cliNovo,dup,tecNovo,totInf,...lim}=o;S.os.push(lim);S.osSeq=Math.max(S.osSeq,o.n);k++});
+ saveOS();impDados=null;close();osFiltro='Todas';osBusca='';render();
+ toast(`${k===1?'1 O.S. importada':k+' O.S. importadas'}. Próxima O.S. nova: ${String(S.osSeq+1).padStart(4,'0')}.`);
+}
+$('#modal').addEventListener('click',e=>{
+ if(e.target.id==='impModelo'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([MODELO_CSV],{type:'text/csv;charset=utf-8'}));a.download='modelo-importacao-os.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
+ if(e.target.id==='impOk')confirmarImport();
+});
+$('#modal').addEventListener('change',async e=>{
+ if(e.target.id!=='impArq'||!e.target.files[0])return;
+ const f=e.target.files[0];$('#impPrev').innerHTML='<p class="hint">Lendo o arquivo…</p>';
+ try{const rows=await lerArquivo(f);impDados=montarImport(rows);mostrarPrev(impDados)}
+ catch(err){impDados=null;if(!$('#impPrev'))return;$('#impPrev').innerHTML=`<p class="pill p-red" style="white-space:normal;padding:10px 12px">${err.message==='xlsx'?'Não consegui abrir o Excel agora (precisa de internet na primeira vez). Tente de novo ou salve a planilha como CSV.':'Não consegui ler esse arquivo. Confira se é uma planilha .xlsx ou .csv.'}</p>`;$('#impOk').classList.add('hide')}
+});
+
 /* eventos das O.S. */
 $('#view').addEventListener('click',e=>{
  if(e.target.closest('[data-osnova]'))return osNovaOpen();
+ if(e.target.closest('[data-osimp]'))return abrirImport();
  const r=e.target.closest('[data-os]');if(r){prevOs=view;return go('osver',+r.dataset.os)}
  if(e.target.closest('[data-osback]'))return go('os');
  if(e.target.id==='osAdd'){osd.itens.push(['','','un',1,0]);osItensDraw();const ins=document.querySelectorAll('#osItens input[data-k="0"]');ins[ins.length-1]?.focus();return}

@@ -29,6 +29,11 @@ Na tela de entrada, escolha o perfil e toque em **Entrar**. Para mudar, use **Tr
 - Digite o código do produto ou serviço (ex.: `G003`, `S001`) e a descrição e o preço entram sozinhos.
 - Desconto, total, garantia e **assinatura do cliente na tela**.
 - Consulta com busca e filtro; a O.S. concluída fecha a solicitação ligada a ela.
+- **Importar planilha**: traz O.S. do sistema anterior a partir de Excel (.xlsx/.xls) ou CSV.
+  - Uma linha por item; linhas com o mesmo número formam uma O.S.
+  - Reconhece colunas como Número, Data, Cliente, Técnico, Situação, Equipamento, Código, Descrição, Quantidade, Valor unitário e Total, mesmo com nomes parecidos (ex.: "OS", "Dt. Emissão", "Qtde", "Vl. Unit.").
+  - Mostra uma prévia antes de gravar; ignora números que já existem; cadastra clientes e técnicos novos; a numeração continua depois do maior número importado.
+  - O botão **Baixar planilha modelo** gera um exemplo no formato certo.
 - **Restaurar exemplo** (fim da lista de O.S.) apaga o que foi criado na demonstração.
 
 ## Roteiro sugerido para a videoconferência
