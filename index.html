@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matarazo e F5 – portal de serviços (protótipo)</title>
+<title>MatarazzoX e Nova F5 – portal de serviços (protótipo)</title>
 <meta name="claude:search" content="Protótipo navegável de um portal de gestão de serviços de segurança eletrônica, com quatro perfis de acesso: filial, regional, supervisão administrativa e proprietário. Permite abrir chamados com fotos, montar orçamentos, aprovar propostas, agendar visitas e acompanhar painéis. Visual escuro com vermelho, menu lateral e telas claras, como um sistema de ordens de serviço.">
-<meta name="theme-color" content="#141216">
+<meta name="theme-color" content="#0E0E10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Matarazo F5">
-<meta name="description" content="Protótipo do portal Matarazo e F5 Serviços: gestão de serviços de segurança eletrônica.">
+<meta name="apple-mobile-web-app-title" content="MatarazzoX F5">
+<meta name="description" content="Protótipo do portal MatarazzoX Tecnologia e Nova F5 Telecom: gestão de serviços de segurança eletrônica.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#141216;--side:#1B181A;--mat:#7A1E2C;--gold:#C9A227;--line:#2C2D35;--red:#E0313F;--redd:#C42B37;--paper:#F3F4F6;--card:#FFFFFF;--ink:#17181D;--soft:#5B5E69;--mute:#8A8D97;--bd:#E1E2E7;--amber:#B26B12;--blue:#2B5FB3;--green:#22774A}
+:root{color-scheme:light;--bg:#0E0E10;--side:#17181C;--mat:#5A5E66;--gold:#D4A84A;--goldt:#8A6512;--onpri:#141416;--line:#2C2D33;--red:#E10600;--redd:#D4A84A;--paper:#F3F4F6;--card:#FFFFFF;--ink:#17181D;--soft:#5B5E69;--mute:#8A8D97;--bd:#E1E2E7;--amber:#B26B12;--blue:#2B5FB3;--green:#22774A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,'Noto Sans',system-ui,Arial,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #F6A1A8;outline-offset:2px}
+:focus-visible{outline:3px solid #B8862B;outline-offset:2px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,9 +31,16 @@ button{cursor:pointer}
 
 <style>
 #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.lg-l{background:linear-gradient(90deg,#121318 0%,rgba(18,19,24,.93) 42%,rgba(18,19,24,.55) 75%,rgba(18,19,24,.35) 100%),url(img/login.jpg) right center/cover no-repeat,#121318;color:#F3F3F5;padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:28px;border-right:6px solid var(--red)}
+.lg-l{background:linear-gradient(90deg,#121318 0%,rgba(14,14,16,.93) 42%,rgba(14,14,16,.55) 75%,rgba(14,14,16,.35) 100%),url(img/login.jpg) right center/cover no-repeat,#0E0E10;color:#F3F3F5;padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:28px;border-right:6px solid var(--gold)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.3px}
 .brand b{color:var(--red)}
+.lk2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
+.lk2 .mx{height:2.6em;width:auto;max-width:100%;display:block;border-radius:6px}
+.f5c{background:#fff;border-radius:8px;padding:3px 7px;display:inline-flex;flex:none}
+.f5c img{height:2em;width:auto;display:block}
+.lk2 .par{font-size:12px;font-weight:500;color:#9EA2AA}
+.side .lk2 .mx{height:auto;width:100%;max-width:224px}
+.side .lk2 .f5c img{height:30px}
 .lk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
 .lg{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
 .lk svg{width:1.7em;height:1.7em;flex:none}
@@ -48,7 +55,7 @@ button{cursor:pointer}
 .lg-l h1{font-size:clamp(28px,4.4vw,52px);line-height:1.06;margin:auto 0 0;max-width:14ch}
 .lg-l p{color:#B9BBC4;font-size:17px;max-width:46ch;margin:0}
 .lg-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
-.lg-feats div{background:rgba(18,19,24,.72);backdrop-filter:blur(6px);border:1px solid #3a3b44;border-radius:12px;padding:12px 14px;font-size:14px;color:#D9DAE0}
+.lg-feats div{background:rgba(14,14,16,.72);backdrop-filter:blur(6px);border:1px solid #3a3b44;border-radius:12px;padding:12px 14px;font-size:14px;color:#D9DAE0}
 .lg-r{background:var(--paper);display:grid;place-items:center;padding:32px 20px}
 .lg-card{width:min(440px,100%);background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.12)}
 .lg-card h2{margin:0 0 4px;font-size:24px}
@@ -57,8 +64,8 @@ label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:12px
 .in{width:100%;border:1px solid #CFD1D8;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font-size:16px}
 textarea.in{min-height:90px;resize:vertical}
 .btn{border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.p{background:var(--redd);color:#fff}
-.btn.p:hover{background:#A9222E}
+.btn.p{background:var(--redd);color:var(--onpri)}
+.btn.p:hover{background:#C0943A}
 .btn.g{background:#ECEDF1;color:var(--ink)}
 .btn.g:hover{background:#E0E1E7}
 .btn.o{background:#fff;border:1px solid var(--mat);color:var(--mat)}
@@ -71,13 +78,13 @@ textarea.in{min-height:90px;resize:vertical}
 .chip{border:1px solid #CFD1D8;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;min-height:44px}
 .chip b{display:block;font-size:14px}
 .chip span{font-size:12px;color:var(--soft)}
-.chip.on{border-color:var(--redd);background:#FDF0F1;box-shadow:0 0 0 2px #F3C3C7 inset}
+.chip.on{border-color:#B8862B;background:#FBF5E6;box-shadow:0 0 0 2px #EBD9A6 inset}
 .lg-note{font-size:12px;color:var(--mute);text-align:center;margin:16px 0 0}
-@media(max-width:820px){#login{grid-template-columns:1fr}.lg-l{border-right:0;border-bottom:6px solid var(--red);padding:28px 22px}.lg-l h1{margin-top:16px}.lg-feats{display:none}}
+@media(max-width:820px){#login{grid-template-columns:1fr}.lg-l{border-right:0;border-bottom:6px solid var(--gold);padding:28px 22px}.lg-l h1{margin-top:16px}.lg-feats{display:none}}
 </style>
 <section id="login">
   <div class="lg-l">
-    <div class="brand"><span class="lk"><span class="lg"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 4 L88 20 V48 C88 70 70 86 48 92 C26 86 8 70 8 48 V20 Z" fill="#7A1E2C"/><path d="M26 66 V32 L48 52 L70 32 V66" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="22" r="5" fill="#C9A227"/></svg><span class="lt mt">MATARAZO</span></span><span class="ls"></span><span class="lg"><span class="lf" aria-hidden="true">F5</span><span class="lt f5t">F5 Serviços</span></span></span></div>
+    <div class="brand"><span class="lk2"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span></div>
     <h1>Gestão de serviços de segurança eletrônica</h1>
     <p>Chamados, fotos, orçamentos em PDF, aprovação, visitas e ordens de serviço num só portal, pelo celular ou computador.</p>
     <div class="lg-feats">
@@ -113,7 +120,7 @@ textarea.in{min-height:90px;resize:vertical}
 .side .mark{width:34px;height:34px}
 .nav{background:none;border:0;color:#C9CBD3;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
 .nav:hover{background:#24252C;color:#fff}
-.nav.on{background:var(--redd);color:#fff;font-weight:600}
+.nav.on{background:var(--redd);color:var(--onpri);font-weight:600}
 .nav .n{margin-left:auto;background:#3A3B44;color:#fff;border-radius:20px;font-size:12px;padding:2px 9px;flex:none;white-space:nowrap;line-height:1.4}
 .nav .lb{flex:1 1 auto;min-width:0;overflow-wrap:normal;line-height:1.3}
 .nav.on .n{background:rgba(255,255,255,.25)}
@@ -178,14 +185,14 @@ td{padding:11px 10px;border-bottom:1px solid #EEEFF2;vertical-align:middle}
 tr.click{cursor:pointer}
 tr.click:hover td{background:#FAF5F6}
 .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:8px;padding:3px 9px;white-space:nowrap}
-.p-red{background:#FBE1E3;color:#9E1F2A}.p-amb{background:#FCEBCF;color:#6E4309}.p-blu{background:#DDE8F8;color:#204A8A}.p-grn{background:#DDF1E4;color:#1B5634}.p-gry{background:#ECEDF1;color:#454852}
+.p-red{background:#FDE3E2;color:#8A0D08}.p-amb{background:#FCEBCF;color:#6E4309}.p-blu{background:#DDE8F8;color:#204A8A}.p-grn{background:#DDF1E4;color:#1B5634}.p-gry{background:#ECEDF1;color:#454852}
 .bars div{display:grid;grid-template-columns:42px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bars i{display:block;height:12px;background:#ECEDF1;border-radius:6px;overflow:hidden}
 .bars i u{display:block;height:100%;background:var(--redd);border-radius:6px}
 .seg{display:inline-flex;background:#ECEDF1;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
 .seg button{border:0;background:none;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:600;color:var(--soft)}
 .seg button.on{background:#17181D;color:#fff}
-.hero .seg{background:rgba(255,255,255,.08)}.hero .seg button{color:#C4C6CE}.hero .seg button.on{background:var(--redd);color:#fff}
+.hero .seg{background:rgba(255,255,255,.08)}.hero .seg button{color:#C4C6CE}.hero .seg button.on{background:var(--redd);color:var(--onpri)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .filters select{border:1px solid #CFD1D8;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px;font-size:15px}
 .empty{color:var(--soft);padding:18px 4px;text-align:center}
@@ -209,7 +216,7 @@ tr.click:hover td{background:#FAF5F6}
 .photos{display:flex;flex-wrap:wrap;gap:10px}
 .photos img,.ph{width:96px;height:96px;border-radius:10px;object-fit:cover;border:1px solid var(--bd)}
 .ph{display:grid;place-items:center;background:linear-gradient(135deg,#2a2b33,#4a1c22);color:#fff;font-size:12px;text-align:center;padding:6px}
-.drop{border:2px dashed #D9A3A8;border-radius:12px;padding:16px;text-align:center;color:#8E1E28;background:#FDF5F6;cursor:pointer;display:block;font-weight:600}
+.drop{border:2px dashed #D4B46A;border-radius:12px;padding:16px;text-align:center;color:#7A5A10;background:#FBF7EC;cursor:pointer;display:block;font-weight:600}
 .drop small{display:block;color:var(--soft);font-weight:400}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
 .form .full{grid-column:1/-1}
@@ -257,7 +264,7 @@ th.c,td.c{text-align:center}
 td b,td .money,.nw,.kpi b,.pdf td:last-child,.pdf th:last-child,.tabs button{white-space:nowrap}
 .brand{flex-wrap:wrap}
 .pdf-h{flex-wrap:wrap}
-@media(max-width:420px){.md-b{padding:14px}.pdf-b{padding:14px 12px}.pdf td,.pdf th{padding:8px 5px;font-size:13px}.me{display:none}.pdf .qt{display:none}.pdf-h span:last-child{margin-left:0!important;width:100%}}
+@media(max-width:420px){.md-b{padding:14px}.pdf-b{padding:14px 12px}.pdf td,.pdf th{padding:8px 5px;font-size:13px}.me{display:none}.pdf .qt{display:none}.pdf-h>span:last-child{margin-left:0!important;width:100%}}
 @media(max-width:600px){
  .items thead{display:none}
  .items tr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}
@@ -291,21 +298,21 @@ dd,.list b,.list small,.kpi b,.chip b,.chip span,.mail span,.box h2,.h h1,.h p,.
 <style>
 .nav svg{flex:none;opacity:.85}
 .nav.on svg{opacity:1}
-.av{width:40px;height:40px;border-radius:20px;background:var(--redd);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.av{width:40px;height:40px;border-radius:20px;background:var(--redd);color:var(--onpri);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .me{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.25}
 .me b{display:block;font-size:14px}
 .me span{color:var(--soft)}
 .me .av{color:#fff}
-.hero{position:relative;overflow:hidden;background:radial-gradient(90% 140% at 100% 0%,#7A1E2C 0%,#2A1519 40%,#141216 72%);color:#F3F3F5;border-radius:20px;padding:26px 28px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end}
-.hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;border:28px solid rgba(224,49,63,.14)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 140% at 100% 0%,#4A3A12 0%,#1E1A12 40%,#0E0E10 72%);color:#F3F3F5;border-radius:20px;padding:26px 28px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;border:28px solid rgba(212,168,74,.14)}
 .hero>div{position:relative;z-index:1}
-.hero small{display:block;color:#F08A93;font-weight:700;font-size:13px;margin-bottom:6px}
+.hero small{display:block;color:#E2C57E;font-weight:700;font-size:13px;margin-bottom:6px}
 .hero h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.1}
 .hero p{margin:6px 0 0;color:#C4C6CE}
 .hero .act{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .hero .btn.o{background:rgba(255,255,255,.08);border-color:#4a4b55;color:#fff}
 .kpi{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;box-shadow:0 1px 2px rgba(20,20,30,.04)}
-.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FCE7E9;color:var(--redd);flex:none}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FBF3DF;color:var(--goldt);flex:none}
 .kpi.a .ic{background:#FDF0DC;color:var(--amber)}.kpi.b .ic{background:#E3ECFA;color:var(--blue)}.kpi.g .ic{background:#E0F2E7;color:var(--green)}
 .kpi{flex-wrap:nowrap!important}.kpi>div{flex:1 1 0;min-width:0}
 @media(max-width:600px){.kpi .ic{width:34px;height:34px;border-radius:10px}.kpi .ic svg{width:18px;height:18px}}
@@ -342,7 +349,7 @@ tr[data-p] td:first-child{box-shadow:inset 4px 0 0 var(--pc);padding-left:16px}
  .crumb{font-size:14px}.donut .d{margin:0 auto}}
 </style>
 <style>
-.secao{font-size:13px;font-weight:700;color:var(--redd);margin:18px 0 4px;padding-top:14px;border-top:1px solid #EEEFF2}
+.secao{font-size:13px;font-weight:700;color:var(--goldt);margin:18px 0 4px;padding-top:14px;border-top:1px solid #EEEFF2}
 .secao:first-child{border-top:0;margin-top:0;padding-top:0}
 .osi{width:100%;border-collapse:collapse}
 .osi th{font-size:12px}
@@ -363,6 +370,8 @@ tr[data-p] td:first-child{box-shadow:inset 4px 0 0 var(--pc);padding-left:16px}
 .osdoc{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:18px}
 .osdoc .hd{background:#17181D;color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .osdoc .hd .brand{font-size:18px}
+.osdoc .hd{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#E10600,#FBA304,#FFE14D) 1}
+.pdf-h{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#E10600,#FBA304,#FFE14D) 1}
 .osdoc .hd .num{margin-left:auto;text-align:right}
 .osdoc .hd .num small{display:block;color:#B9BBC4;font-size:12px}
 .osdoc .hd .num b{font-size:22px;white-space:nowrap}
@@ -432,7 +441,7 @@ const IC={
 const ico=(k,sz=20)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const kpi=(l,v,c='',k='doc',sm='')=>`<div class="kpi ${c}"><span class="ic">${ico(k)}</span><div><span>${l}</span><b>${v}</b>${sm?`<small>${sm}</small>`:''}</div></div>`;
 const hero=(eb,t,sub,act='')=>`<div class="hero"><div><small>${eb}</small><h1>${t}</h1><p>${sub}</p></div>${act?`<div class="act">${act}</div>`:''}</div>`;
-const PRIOC={'Crítica':'#C42B37','Alta':'#B26B12','Média':'#2B5FB3','Programada':'#8A8D97'};
+const PRIOC={'Crítica':'#E10600','Alta':'#B26B12','Média':'#2B5FB3','Programada':'#8A8D97'};
 const PERFIS=[
  {id:'filial',ini:'FL',nome:'Filial 245',sub:'Atacadão • Parnamirim/RN',email:'filial245@demo.com.br'},
  {id:'regional',ini:'RP',nome:'Regional PE',sub:'Atacadão • PE, RN, PB, AL',email:'regional@demo.com.br'},
@@ -513,7 +522,7 @@ function side(){
  const p=PERFIS.find(x=>x.id===me);
  const cnt={orcs:me==='filial'?scope().filter(t=>t.orc?.st==='pendente').length:me==='regional'?scope().filter(t=>t.orc?.st==='pendente').length:S.tickets.filter(t=>t.orc?.st==='pendente').length,
   aprov:scope().filter(t=>t.orc?.st==='pendente').length,fila:S.tickets.filter(t=>!['concluida','recusado'].includes(t.st)).length,minhas:scope().filter(t=>t.st!=='concluida').length};
- $('#side').innerHTML=`<div class="brand"><span class="lk stk"><span class="lg"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 4 L88 20 V48 C88 70 70 86 48 92 C26 86 8 70 8 48 V20 Z" fill="#7A1E2C"/><path d="M26 66 V32 L48 52 L70 32 V66" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="22" r="5" fill="#C9A227"/></svg><span class="lt mt">MATARAZO</span></span><span class="ls"></span><span class="lg"><span class="lf" aria-hidden="true">F5</span><span class="lt f5t">F5 Serviços</span></span></span></div>`+
+ $('#side').innerHTML=`<div class="brand"><span class="lk2 stk"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="par">em parceria com</span><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span></div>`+
  NAV[me].map(([k,l,i])=>`<button class="nav${view===k?' on':''}" data-v="${k}">${ico(i)}<span class="lb">${l}</span>${cnt[k]?`<span class="n">${cnt[k]}</span>`:''}</button>`).join('')+
  `<div class="who"><b>${p.nome}</b>${p.sub}<button id="sair">Trocar perfil</button></div>`;
  $('#meBox').innerHTML=`<span class="av">${p.ini}</span><div><b>${esc(p.nome)}</b><span>${esc(p.sub)}</span></div>`;
@@ -657,7 +666,7 @@ V.relatorio=()=>{
  const a=scope(),ab=a.filter(open);
  const txt=relTxt();
  return `<div class="h"><div><h1>Relatório da regional</h1><p>Pronto para enviar à supervisão.</p></div><div class="act"><button class="btn p" id="copyRel">Copiar relatório</button></div></div>
- <div class="pdf box" style="padding:0"><div class="pdf-h"><span class="lk"><span class="lg"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 4 L88 20 V48 C88 70 70 86 48 92 C26 86 8 70 8 48 V20 Z" fill="#7A1E2C"/><path d="M26 66 V32 L48 52 L70 32 V66" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="22" r="5" fill="#C9A227"/></svg><span class="lt mt">MATARAZO</span></span><span class="ls"></span><span class="lg"><span class="lf" aria-hidden="true">F5</span><span class="lt f5t">F5 Serviços</span></span></span><span style="margin-left:auto;font-weight:500;font-size:13px">Relatório • Regional PE</span></div><div class="pdf-b">
+ <div class="pdf box" style="padding:0"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span><span style="margin-left:auto;font-weight:500;font-size:13px">Relatório • Regional PE</span></div><div class="pdf-b">
  <h4>Situação das filiais • ${fd(nowStr())}</h4><p class="m">Chamados abertos, criticidade e equipamentos com problema</p>
  <div class="kpis"><div class="kpi"><span>Abertos</span><b>${ab.length}</b></div><div class="kpi"><span>Críticos</span><b>${ab.filter(t=>t.prio==='Crítica').length}</b></div><div class="kpi a"><span>Aguardando aprovação</span><b>${a.filter(t=>t.orc?.st==='pendente').length}</b></div></div>
  ${table(sortCrit(ab),[['Ordem',t=>''],C.fil,C.oc,C.pr,C.st],false).replace(/<td data-l="Ordem"><\/td>/g,(()=>{let i=0;return()=>`<td data-l="Ordem">${pad(++i)}</td>`})())}
@@ -687,7 +696,7 @@ V.dash=()=>{
  const g={Aguardando:a.filter(t=>['recebida','analise'].includes(t.st)).length,'Em aprovação':a.filter(t=>['orcamento','revisao'].includes(t.st)).length,'Em atendimento':a.filter(t=>['aprovado','visita'].includes(t.st)).length,'Concluídos':a.filter(t=>t.st==='concluida').length};
  const mx=Math.max(...Object.values(g),1);
  const o=a.filter(t=>t.orc),env=o.reduce((s,t)=>s+total(t.orc),0),apr=o.filter(t=>t.orc.st==='aprovado').reduce((s,t)=>s+total(t.orc),0);
- const cor={'Aguardando':'#B26B12','Em aprovação':'#C42B37','Em atendimento':'#2B5FB3','Concluídos':'#22774A'};
+ const cor={'Aguardando':'#B26B12','Em aprovação':'#D4A84A','Em atendimento':'#2B5FB3','Concluídos':'#22774A'};
  const tot=Object.values(g).reduce((x,y)=>x+y,0)||1;let acc=0;
  const grad=Object.entries(g).map(([k,v])=>{const s0=acc;acc+=v/tot*100;return `${cor[k]} ${s0}% ${acc}%`}).join(',');
  const resp=a.filter(t=>t.hist.length>1).map(t=>(new Date(t.hist[1][0])-new Date(t.hist[0][0]))/36e5).filter(x=>x>0);
@@ -823,7 +832,7 @@ V.osver=()=>{
  const f=fil(o.cli),dono=me==='dono';
  const pr=o.itens.filter(i=>/^[CGMRF]/i.test(i[0])),sv=o.itens.filter(i=>!/^[CGMRF]/i.test(i[0]));
  return `<div class="h"><div><p style="margin:0 0 4px"><button class="btn g" data-osback style="min-height:36px;padding:6px 12px">‹ Voltar</button></p><h1>O.S. ${osNum(o)}</h1><p>${esc(f.cli==='Outros'?f.nome:'Atacadão • Filial '+o.cli+' – '+f.nome)}</p></div><div class="act">${dono&&o.st!=='Concluída'?`<button class="btn ok" data-osconc="${o.n}">Marcar como concluída</button>`:''}<button class="btn o" data-osmail="${o.n}">Enviar por e-mail</button><button class="btn o" data-oscopy="${o.n}">Copiar resumo</button></div></div>
- <div class="osdoc"><div class="hd"><div class="brand"><span class="lk"><span class="lg"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 4 L88 20 V48 C88 70 70 86 48 92 C26 86 8 70 8 48 V20 Z" fill="#7A1E2C"/><path d="M26 66 V32 L48 52 L70 32 V66" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="22" r="5" fill="#C9A227"/></svg><span class="lt mt">MATARAZO</span></span><span class="ls"></span><span class="lg"><span class="lf" aria-hidden="true">F5</span><span class="lt f5t">F5 Serviços</span></span></span></div><div class="num"><small>ORDEM DE SERVIÇO</small><b>Nº ${osNum(o)}</b></div></div>
+ <div class="osdoc"><div class="hd"><div class="brand"><span class="lk2"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span></div><div class="num"><small>ORDEM DE SERVIÇO</small><b>Nº ${osNum(o)}</b></div></div>
  <div class="bd">
   <div class="info">
    <div><span>Cliente</span><b>${esc(f.cli==='Outros'?f.nome:'Atacadão')}</b></div>
@@ -1045,7 +1054,7 @@ const close=()=>$('#modal').innerHTML='';
 function pdf(t){
  const f=fil(t.fil),o=t.orc;
  const canDecide=o.st==='pendente'&&(me==='adm'||(me==='filial'&&f.cli!=='Atacadão'));
- const body=`<div class="pdf"><div class="pdf-h"><span class="lk"><span class="lg"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 4 L88 20 V48 C88 70 70 86 48 92 C26 86 8 70 8 48 V20 Z" fill="#7A1E2C"/><path d="M26 66 V32 L48 52 L70 32 V66" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="22" r="5" fill="#C9A227"/></svg><span class="lt mt">MATARAZO</span></span><span class="ls"></span><span class="lg"><span class="lf" aria-hidden="true">F5</span><span class="lt f5t">F5 Serviços</span></span></span></div><div class="pdf-b">
+ const body=`<div class="pdf"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx.jpg" alt="MatarazzoX Tecnologia"><span class="f5c"><img src="img/f5.jpg" alt="Nova F5 Telecom"></span></span></div><div class="pdf-b">
  <h4>PROPOSTA COMERCIAL</h4><p class="m">${o.n} / 2026 | ${t.id}<br><b style="color:var(--ink)">Cliente: ${esc(f.cli==='Outros'?f.nome:'Atacadão • Filial '+t.fil+' – '+f.uf)}</b><br>Emitido em ${fd(o.em)} • Validade: ${o.val} dias</p>
  <table><thead><tr><th>Descrição</th><th class="qt">Qtd.</th><th style="text-align:right">Total</th></tr></thead><tbody>${o.itens.map(([d,q,v])=>`<tr><td>${esc(d)}</td><td class="qt">${q}</td><td style="text-align:right">${brl(q*v)}</td></tr>`).join('')}</tbody></table>
  <div class="tot"><span>TOTAL</span><span>${brl(total(o))}</span></div>
