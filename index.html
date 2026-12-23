@@ -698,7 +698,17 @@ V.agenda=()=>{
 };
 V.clientes=()=>`<div class="h"><div><h1>Clientes e filiais</h1><p>Cadastros validados pela prestadora.</p></div><div class="act"><button class="btn p" id="addCli">+ Novo cadastro</button></div></div>
  <div class="box"><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Unidade</th><th>Cliente</th><th>UF</th><th>Chamados abertos</th></tr></thead><tbody>${FILIAIS.map(f=>`<tr><td data-l="Código"><b>${f.cod}</b></td><td data-l="Unidade">${esc(f.nome)}</td><td data-l="Cliente">${f.cli==='Outros'?'Outros clientes':'Atacadão'}</td><td data-l="UF">${f.uf}</td><td data-l="Chamados abertos">${S.tickets.filter(t=>t.fil===f.cod&&open(t)).length}</td></tr>`).join('')}</tbody></table></div></div>`;
-V.tecnicos=()=>`<div class="h"><div><h1>Técnicos</h1><p>Equipe e visitas atribuídas.</p></div></div><div class="box list">${TECS.map(x=>`<div class="it"><div class="t"><b>${x.n}</b><small>${x.e}</small></div><span class="pill p-blu">${S.tickets.filter(t=>t.vis?.tec===x.n&&t.st==='visita').length} visita(s)</span></div>`).join('')}</div>`;
+V.tecnicos=()=>{
+ const ab=t=>S.tickets.filter(x=>x.vis?.tec===t.n&&x.st==='visita').length,osA=t=>(S.os||[]).filter(o=>o.tec===t.n&&o.st!=='Concluída').length;
+ return `<div class="h"><div><h1>Técnicos</h1><p>Equipe que aparece no agendamento de visitas e nas O.S.</p></div></div>
+ <form class="box" id="tecForm"><h2>Cadastrar técnico</h2><div class="form">
+  <div><label for="tNome">Nome completo</label><input class="in" id="tNome" required placeholder="Ex.: João Pereira" maxlength="60"></div>
+  <div><label for="tEsp">Especialidade</label><input class="in" id="tEsp" list="espList" placeholder="Ex.: CFTV e redes" maxlength="40"><datalist id="espList"><option value="CFTV e redes"><option value="Instalação"><option value="Gravadores e mesas"><option value="Alarmes"><option value="Controle de acesso"></datalist></div>
+  <div><label for="tTel">Telefone / WhatsApp</label><input class="in" id="tTel" type="tel" inputmode="tel" placeholder="(84) 9 0000-0000" maxlength="20"></div>
+  <div><label for="tMail">E-mail</label><input class="in" id="tMail" type="email" placeholder="nome@empresa.com.br" maxlength="60"></div>
+ </div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn p">Cadastrar técnico</button></div></form>
+ <div class="box"><h2>Equipe <span class="r">${TECS.length} técnico(s)</span></h2><div class="list">${TECS.map((t,i)=>`<div class="it"><span class="av" style="background:#2B5FB3">${esc(t.n.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><div class="t"><b>${esc(t.n)}</b><small>${esc(t.e||'Sem especialidade')}${t.tel?` • ${esc(t.tel)}`:''}${t.mail?` • ${esc(t.mail)}`:''}</small></div><span class="pill p-blu">${ab(t)} visita(s)</span><span class="pill p-amb">${osA(t)} O.S. aberta(s)</span><button class="btn g" data-tecrm="${i}" style="min-height:40px;padding:6px 12px">Remover</button></div>`).join('')}</div></div>`;
+};
 
 /* ===== ORDENS DE SERVIÇO ===== */
 const CAT0=[['C001','Câmera IP dome 4MP','un',540],['C002','Câmera IP bullet 4MP','un',480],['C003','Câmera analógica 1080p','un',260],['G001','NVR 16 canais','un',2890],['G002','DVR 8 canais','un',1350],['G003','HD 4TB para CFTV','un',780],['M001','Mesa controladora (joystick)','un',1890],['R001','Switch PoE 8 portas','un',690],['R002','Cabo de rede Cat6','m',4.5],['R003','Conector RJ45','un',2.5],['F001','Fonte 12V 10A','un',85],['F002','Caixa de proteção','un',90],['S001','Mão de obra técnica','h',120],['S002','Visita técnica','un',180],['S003','Instalação de câmera','un',150],['S004','Configuração de gravador e acesso remoto','un',260],['S005','Manutenção preventiva','un',320]];
@@ -708,8 +718,11 @@ const OS0=[
  {n:120,data:'2026-12-22',cli:'245',sol:'SOL-0040',tec:'Paulo Mendes',tipo:'Corretiva',st:'Em execução',equip:'Mesa controladora',defeito:'Botões travando.',servico:'',itens:[['S002','Visita técnica','un',1,180],['S001','Mão de obra técnica','h',2,120]],descV:0,gar:'90 dias',assNome:'',ass:null}
 ];
 const LS='vs-proto-os-v1';
-const saveOS=()=>{try{localStorage.setItem(LS,JSON.stringify({os:S.os,cat:S.cat,osSeq:S.osSeq}))}catch(e){}};
+const TECS0=JSON.parse(JSON.stringify(TECS)),FIL0=JSON.parse(JSON.stringify(FILIAIS));
+const saveOS=()=>{try{localStorage.setItem(LS,JSON.stringify({os:S.os,cat:S.cat,osSeq:S.osSeq,tecs:TECS,fils:FILIAIS}))}catch(e){}};
 const loadOS=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+ if(Array.isArray(d?.tecs)&&d.tecs.length)TECS.splice(0,TECS.length,...d.tecs);
+ if(Array.isArray(d?.fils)&&d.fils.length)FILIAIS.splice(0,FILIAIS.length,...d.fils);
  S.os=d?.os||JSON.parse(JSON.stringify(OS0));S.cat=d?.cat||CAT0.map(x=>[...x]);S.osSeq=d?.osSeq||120};
 const osNum=o=>`${String(o.n).padStart(4,'0')}/${(o.data||'2026').slice(0,4)}`;
 const osSub=o=>o.itens.reduce((a,i)=>a+(+i[3]||0)*(+i[4]||0),0);
@@ -843,10 +856,14 @@ $('#view').addEventListener('click',e=>{
  const rm=e.target.closest('[data-rmit]');if(rm){osd.itens.splice(+rm.dataset.rmit,1);if(!osd.itens.length)osd.itens.push(['','','un',1,0]);return osItensDraw()}
  if(e.target.id==='sigLimpar'){const c=$('#sig');sigCtx?.clearRect(0,0,c.width,c.height);sigUsed=false;osd.ass=null;c.parentElement.querySelector('span').style.display='';return}
  if(e.target.id==='osCancel'){osd=null;return go('os')}
- if(e.target.id==='osReset'){S.os=JSON.parse(JSON.stringify(OS0));S.cat=CAT0.map(x=>[...x]);S.osSeq=120;saveOS();render();return toast('Dados de exemplo restaurados.')}
+ if(e.target.id==='osReset'){S.os=JSON.parse(JSON.stringify(OS0));S.cat=CAT0.map(x=>[...x]);S.osSeq=120;TECS.splice(0,TECS.length,...JSON.parse(JSON.stringify(TECS0)));FILIAIS.splice(0,FILIAIS.length,...JSON.parse(JSON.stringify(FIL0)));saveOS();render();return toast('Dados de exemplo restaurados.')}
  const cc=e.target.closest('[data-osconc]');if(cc){const o=S.os.find(x=>x.n===+cc.dataset.osconc);o.st='Concluída';if(!o.servico)o.servico='Serviço executado e testado.';const t=S.tickets.find(x=>x.id===o.sol);if(t&&t.st!=='concluida'){t.st='concluida';t.fim=nowStr();t.hist.push([nowStr(),`Concluída pela O.S. ${osNum(o)}`])}saveOS();render();return toast(`O.S. ${osNum(o)} concluída.`)}
  const ml=e.target.closest('[data-osmail]');if(ml){const o=S.os.find(x=>x.n===+ml.dataset.osmail);return toast(`Simulação: O.S. ${osNum(o)} enviada para ${S.emails.length} e-mail(s) da filial.`)}
  const cp=e.target.closest('[data-oscopy]');if(cp){const o=S.os.find(x=>x.n===+cp.dataset.oscopy);navigator.clipboard?.writeText(osResumo(o)).then(()=>toast('Resumo copiado. Cole no WhatsApp ou no e-mail.'),()=>toast('Não foi possível copiar neste navegador.'));return}
+ const tr=e.target.closest('[data-tecrm]');if(tr){const t=TECS[+tr.dataset.tecrm];
+  if(S.tickets.some(x=>x.vis?.tec===t.n&&x.st==='visita')||(S.os||[]).some(o=>o.tec===t.n&&o.st!=='Concluída')){return toast(`${t.n} tem visita agendada ou O.S. em aberto. Conclua ou passe para outro técnico antes de remover.`)}
+  if(TECS.length<=1)return toast('Mantenha ao menos um técnico cadastrado.');
+  TECS.splice(+tr.dataset.tecrm,1);saveOS();render();return toast(`${t.n} removido da equipe.`)}
  const cr=e.target.closest('[data-catrm]');if(cr){const c=S.cat[+cr.dataset.catrm];S.cat.splice(+cr.dataset.catrm,1);saveOS();render();return toast(`${c[0]} removido da tabela.`)}
 });
 let prevOs='os';
@@ -881,6 +898,14 @@ $('#view').addEventListener('submit',e=>{
   if(t){t.hist.push([nowStr(),`O.S. ${osNum(o)} emitida (${brl(osTot(o))})`]);if(o.st==='Concluída'&&t.st!=='concluida'){t.st='concluida';t.fim=nowStr()}}
   saveOS();notify(`O.S. ${osNum(o)} emitida para a filial ${o.cli}`);osd=null;
   go('osver',o.n);toast(`O.S. ${osNum(o)} gerada e salva.`);
+ }
+ if(e.target.id==='tecForm'){
+  e.preventDefault();e.stopImmediatePropagation();
+  const n=$('#tNome').value.trim().replace(/\s+/g,' '),es=$('#tEsp').value.trim(),tel=$('#tTel').value.trim(),ml=$('#tMail').value.trim();
+  if(n.split(' ').length<2){toast('Informe nome e sobrenome do técnico.');$('#tNome').focus();return}
+  if(TECS.some(t=>t.n.toLowerCase()===n.toLowerCase())){toast(`${n} já está cadastrado.`);return}
+  if(ml&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml)){toast('Confira o e-mail do técnico.');$('#tMail').focus();return}
+  TECS.push({n,e:es,tel,mail:ml});saveOS();render();toast(`${n} cadastrado. Já aparece no agendamento e nas O.S.`);
  }
  if(e.target.id==='catForm'){
   e.preventDefault();e.stopImmediatePropagation();
@@ -965,6 +990,13 @@ $('#scrim').onclick=()=>$('#app').classList.remove('open');
 $('#bellBtn').onclick=()=>{$('#bellDot').classList.add('hide');modal('Notificações',`<div class="notif">${S.notifs.slice(0,12).map(n=>`<div class="it">${esc(n.t)}<small>${fdt(n.d)}</small></div>`).join('')}</div>`)};
 $('#side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);if(e.target.id==='sair'){me=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');window.scrollTo(0,0)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#modal').addEventListener('click',e=>{
+ if(e.target.id!=='cliSave')return;
+ const cli=$('#cC').value==='Atacadão'?'Atacadão':'Outros',cod=$('#cCod').value.trim().toUpperCase(),nome=$('#cN').value.trim(),uf=$('#cU').value;
+ if(!cod||!nome){toast('Preencha o código e o nome da unidade.');return}
+ if(FILIAIS.some(f=>f.cod===cod)){toast(`O código ${cod} já está cadastrado.`);return}
+ FILIAIS.push({cod,nome,uf,cli});saveOS();close();render();toast(`${nome} cadastrada e validada.`);
+});
 $('#modal').onclick=e=>{
  if(e.target.id==='ov'||e.target.closest('[data-close]'))return close();
  const d=e.target.closest('[data-dec]');if(d)decide(d.dataset.id,d.dataset.dec);
@@ -984,7 +1016,7 @@ $('#view').onclick=e=>{
  const f=e.target.closest('#dashSeg button');if(f){dashF=f.dataset.f;return render()}
  const rm=e.target.closest('[data-rm]');if(rm){S.emails.splice(+rm.dataset.rm,1);render();return toast('E-mail removido.')}
  if(e.target.id==='copyRel'){navigator.clipboard?.writeText(relTxt()).then(()=>toast('Relatório copiado. Cole no e-mail ou no WhatsApp.'),()=>toast('Não foi possível copiar neste navegador.'));return}
- if(e.target.id==='addCli')return modal('Novo cadastro',`<div class="form"><div><label for="cC">Cliente</label><select class="in" id="cC"><option>Atacadão</option><option>Outros clientes</option></select></div><div><label for="cCod">Código da filial ou CNPJ</label><input class="in" id="cCod"></div><div class="full"><label for="cN">Unidade</label><input class="in" id="cN"></div><div><label for="cU">UF</label><input class="in" id="cU" maxlength="2"></div><div><label for="cE">E-mail do responsável</label><input class="in" id="cE" type="email"></div></div>`,`<button class="btn g" data-close>Cancelar</button><button class="btn p" data-close onclick="">Validar cadastro</button>`);
+ if(e.target.id==='addCli')return modal('Novo cadastro',`<div class="form"><div><label for="cC">Cliente</label><select class="in" id="cC"><option>Atacadão</option><option>Outros clientes</option></select></div><div><label for="cCod">Código da filial ou CNPJ</label><input class="in" id="cCod"></div><div class="full"><label for="cN">Unidade</label><input class="in" id="cN"></div><div><label for="cU">UF</label><select class="in" id="cU">${['RN','PE','PB','AL','CE','BA','SE','PI','MA'].map(u=>`<option>${u}</option>`).join('')}</select></div><div><label for="cE">E-mail do responsável</label><input class="in" id="cE" type="email"></div></div>`,`<button class="btn g" data-close>Cancelar</button><button class="btn p" id="cliSave">Validar cadastro</button>`);
 };
 let prevView=null;
 $('#view').addEventListener('change',e=>{
