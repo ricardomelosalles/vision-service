@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -154,7 +154,7 @@ section.sec{padding:88px 0;position:relative}
 /* portal */
 .portal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
 .celular{width:min(300px,80vw);margin:0 auto;border-radius:42px;padding:10px;background:#000;border:1px solid #33363F;box-shadow:0 0 40px rgba(47,123,255,.25),0 0 0 6px rgba(247,194,59,.12),0 30px 70px rgba(0,0,0,.7)}
-.celular img{border-radius:32px;width:100%}
+.celular img{border-radius:32px;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover}
 .benef{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
 .benef li{display:flex;gap:16px;align-items:flex-start}
 .benef .anel{width:58px;height:58px;border-width:2px}
