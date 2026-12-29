@@ -1,10 +1,10 @@
 // Vision Service – service worker do protótipo
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const VERSAO = 'vs-v31';
+const VERSAO = 'vs-v32';
 const ARQUIVOS = ['./', 'index.html', 'portal.html', 'celular.js', 'manifest.webmanifest', 'img/entrada.webp', 'img/logos.webp', 'img/mx_logo.webp', 'img/f5_logo.webp', 'img/hero.webp', 'img/m_dash.webp', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/maskable-512-v2.png', 'icons/apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Páginas: tenta a internet primeiro (pega a versão nova) e usa a cópia guardada se estiver sem sinal.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSAO).then(c => c.put(req, cp)); return r; })
+    e.respondWith(fetch(req, { cache: 'no-store' }).then(r => { const cp = r.clone(); caches.open(VERSAO).then(c => c.put(req, cp)); return r; })
       .catch(() => caches.match(req).then(h => h || caches.match(url.pathname.endsWith('portal.html') ? 'portal.html' : 'index.html'))));
     return;
   }
