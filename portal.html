@@ -282,11 +282,11 @@ tr.click:hover td{background:rgba(247,194,59,.06)!important}
 
 <style id="entrada-logo">
 /* Área do cliente: só a logo acima do login */
-#login{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:28px 16px 40px;gap:18px;background:radial-gradient(70% 45% at 50% 100%,rgba(47,123,255,.18) 0%,transparent 70%),radial-gradient(80% 60% at 50% 25%,#14161D 0%,#050608 75%)!important}
-#login .lg-l{display:block!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;overflow:visible!important;width:100%;text-align:center}
+#login{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:28px 16px 40px;gap:18px;background:radial-gradient(70% 45% at 50% 100%,rgba(47,123,255,.18) 0%,transparent 70%),radial-gradient(80% 60% at 50% 25%,#14161D 0%,#050608 75%)!important}
+#login .lg-l{margin-top:auto;display:block!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;overflow:visible!important;width:100%;text-align:center}
 #login .lg-l::before{display:none}
 #login .lg-logo{display:block;width:min(420px,82vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
-#login .lg-r{background:none!important;padding:0!important;width:100%;display:flex;justify-content:center}
+#login .lg-r{margin-bottom:auto;background:none!important;padding:0!important;width:100%;display:flex;justify-content:center}
 #login .lg-r::before{display:none}
 #login .lg-card{width:min(460px,100%)}
 #login.hide{display:none!important}
@@ -297,6 +297,9 @@ tr.click:hover td{background:rgba(247,194,59,.06)!important}
 .tema button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:999px;background:transparent;color:#C9CBD3;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .tema button[aria-pressed="true"]{background:linear-gradient(180deg,#F2C75C,#C9952A);color:#141416}
 #login .tema{margin:16px 0 0}
+.who .tema button{margin:0;width:auto;background:transparent;color:#C9CBD3;min-height:40px;border-radius:999px}
+.who .tema button[aria-pressed="true"]{background:linear-gradient(180deg,#F2C75C,#C9952A);color:#141416}
+html[data-tema="claro"] .who .tema button{color:#C9CBD3}
 /* ---- modo claro da Área do cliente ---- */
 html[data-tema="claro"] #login{background:radial-gradient(80% 60% at 50% 20%,#FFFFFF 0%,#ECEDF1 80%)!important}
 html[data-tema="claro"] #login .lg-l{background:#0B0C10!important;border-radius:22px;padding:18px!important;width:min(460px,100%);box-shadow:0 14px 34px rgba(0,0,0,.25)}
