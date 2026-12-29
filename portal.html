@@ -319,6 +319,19 @@ html[data-tema="claro"] #login .btn.o{color:#8A6512!important;border-color:#C995
 html[data-tema="claro"] #login .tema{background:#F0F1F4;border-color:#E1E2E7}
 html[data-tema="claro"] #login .tema button{color:#3A3D47}
 </style>
+
+<style id="login-claro">
+/* modo claro: logo e login viram uma peça só, com moldura preta e fio dourado entre as duas partes */
+html[data-tema="claro"] #login{gap:0!important;background:radial-gradient(70% 50% at 50% 0%,#FFFFFF 0%,#F1F2F5 60%,#E6E8EC 100%)!important}
+html[data-tema="claro"] #login .lg-l{width:min(460px,100%)!important;border-radius:24px 24px 0 0!important;border:3px solid #0B0C10!important;border-bottom:0!important;padding:22px 18px 18px!important;background:radial-gradient(90% 120% at 50% 0%,#1C1E26 0%,#0B0C10 70%)!important;box-shadow:0 -6px 30px rgba(20,20,30,.10)!important;position:relative}
+html[data-tema="claro"] #login .lg-l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#C9890F,#FFE07A 50%,#C9890F)}
+html[data-tema="claro"] #login .lg-logo{width:min(330px,80%)}
+html[data-tema="claro"] #login .lg-card{border:3px solid #0B0C10!important;border-top:0!important;border-radius:0 0 24px 24px!important;box-shadow:0 24px 50px rgba(20,20,30,.16)!important;width:min(460px,100%)!important}
+html[data-tema="claro"] #login .lg-hd .lock,html[data-tema="claro"] #login .lock{box-shadow:0 4px 12px rgba(201,137,15,.35)!important}
+html[data-tema="claro"] #login .lg-go{box-shadow:0 6px 16px rgba(201,137,15,.35)!important}
+html[data-tema="claro"] #login .in:focus{border-color:#0B0C10!important;box-shadow:0 0 0 3px rgba(247,194,59,.35)!important}
+html[data-tema="claro"] #login .tema{background:#F0F1F4;border:1px solid #D6D8DF}
+</style>
 </head>
 <body>
 
