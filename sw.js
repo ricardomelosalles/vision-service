@@ -1,8 +1,7 @@
 // Vision Service – service worker do protótipo
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const VERSAO = 'vs-v19';
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'img/login.jpg', 'img/mx.jpg', 'img/f5.jpg', 'img/mx_t.png', 'img/f5_dark.png', 'img/entrada.webp', 'img/logos_cromo.webp', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
+const VERSAO = 'vs-v20';
+const ARQUIVOS = ['./', 'index.html', 'portal.html', 'manifest.webmanifest', 'img/entrada.webp', 'img/logos.webp', 'img/mx_logo.webp', 'img/f5_logo.webp', 'img/hero.webp', 'img/m_dash.webp', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
@@ -19,8 +18,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Páginas: tenta a internet primeiro (pega a versão nova) e usa a cópia guardada se estiver sem sinal.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSAO).then(c => c.put('index.html', cp)); return r; })
-      .catch(() => caches.match('index.html')));
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSAO).then(c => c.put(req, cp)); return r; })
+      .catch(() => caches.match(req).then(h => h || caches.match(url.pathname.endsWith('portal.html') ? 'portal.html' : 'index.html'))));
     return;
   }
   // Demais arquivos (inclusive as fontes do Google): usa a cópia guardada e atualiza em segundo plano.

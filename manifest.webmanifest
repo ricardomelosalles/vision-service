@@ -3,7 +3,7 @@
   "short_name": "MatarazzoX F5",
   "description": "Chamados, orçamentos, ordens de serviço e visitas técnicas de segurança eletrônica.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "portal.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

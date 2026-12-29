@@ -8,7 +8,9 @@ Protótipo navegável de uma plataforma de **gestão de serviços de segurança 
 
 Depois de ativar o GitHub Pages (veja abaixo), o protótipo fica em:
 
-`https://ricardomelosalles.github.io/vision-service/`
+`https://ricardomelosalles.github.io/vision-service/` (site da empresa)
+
+Portal do cliente: `https://ricardomelosalles.github.io/vision-service/portal.html`
 
 No celular, abra o link no Chrome e toque em **Instalar o app neste aparelho** na tela de entrada (ou no menu do Chrome, **Adicionar à tela inicial**). O app ganha o ícone MatarazzoX e Nova F5 e abre em tela cheia.
 
