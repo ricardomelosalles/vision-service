@@ -1520,5 +1520,6 @@ function marcaTema(){const t=document.documentElement.dataset.tema==='claro'?'cl
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tema-set]');if(!b)return;const t=b.dataset.temaSet;if(t==='claro')document.documentElement.dataset.tema='claro';else delete document.documentElement.dataset.tema;try{localStorage.setItem('mx-tema',t)}catch(_){}marcaTema()});
 marcaTema();
 </script>
+<script src="celular.js"></script>
 </body>
 </html>
