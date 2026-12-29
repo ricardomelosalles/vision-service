@@ -34,8 +34,15 @@ button{cursor:pointer}
 }
 html{scroll-behavior:smooth}
 body{background:#08090c}
-/* Cartaz da marca: só em telas largas deitadas (computador). No celular fica a faixa em HTML. */
-#login .brand-poster{display:none}
+/* Cartaz da marca: ao lado do login no computador; em cima do login no celular e em telas em pé. */
+#login .brand-poster{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;filter:drop-shadow(0 18px 35px rgba(0,0,0,.42))}
+@media (orientation:portrait),(max-width:820px){
+ #login{grid-template-columns:1fr!important}
+ #login .lg-l{min-height:auto!important;padding:12px 12px 16px!important;justify-content:center;align-items:center;gap:0;
+  background:radial-gradient(ellipse at 50% 45%,#17191f 0%,#090a0d 72%)!important;border-right:0!important;border-bottom:2px solid rgba(232,185,63,.7)!important}
+ #login .lg-l>:not(.brand-poster){display:none!important}
+ #login .brand-poster{width:auto;max-width:100%;max-height:72svh}
+}
 @media (min-width:821px) and (orientation:landscape){
  #login .lg-l{padding:14px;height:100vh;height:100svh;min-height:560px;justify-content:center;align-items:center;gap:0;
   background:radial-gradient(ellipse at 50% 45%,#17191f 0%,#090a0d 72%);border-right:1px solid rgba(232,185,63,.7)}
