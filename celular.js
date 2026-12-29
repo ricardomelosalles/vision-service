@@ -36,7 +36,24 @@
       }
     });
   }
+  var VP = document.querySelector('meta[name=viewport]');
+  function versao() { try { return localStorage.getItem('mx-versao') === 'pc' ? 'pc' : 'cel'; } catch (e) { return 'cel'; } }
+  function marca() {
+    var v = versao();
+    document.querySelectorAll('[data-versao-set]').forEach(function (b) {
+      var pc = v === 'pc';
+      b.dataset.versaoSet = pc ? 'cel' : 'pc';
+      b.querySelector('span').textContent = pc ? 'Voltar à versão de celular' : 'Ver versão de computador';
+    });
+  }
   function ajusta() {
+    marca();
+    if (versao() === 'pc') {
+      if (VP && VP.content.indexOf('width=1280') < 0) VP.content = 'width=1280';
+      if (ativo) { html.style.zoom = ''; delete html.dataset.celular; aplica(null); ativo = false; }
+      return;
+    }
+    if (VP && VP.content.indexOf('width=1280') >= 0) VP.content = 'width=device-width,initial-scale=1,viewport-fit=cover';
     var sw = screen.width, sh = screen.height, menor = Math.min(sw, sh);
     var toque = window.matchMedia && matchMedia('(pointer:coarse)').matches;
     var w = window.innerHeight >= window.innerWidth ? menor : Math.max(sw, sh);
@@ -46,7 +63,12 @@
     html.dataset.celular = '1'; html.style.zoom = z.toFixed(4);
     aplica(w, window.innerHeight / z); ativo = true;
   }
-  window.ajustaCelular = ajusta;
+  window.ajustaCelular = ajusta; window.marcaVersao = marca;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-versao-set]'); if (!b) return;
+    try { localStorage.setItem('mx-versao', b.dataset.versaoSet); } catch (_) {}
+    ajusta(); window.scrollTo(0, 0);
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ajusta); else ajusta();
   window.addEventListener('load', ajusta);
   window.addEventListener('orientationchange', function () { setTimeout(ajusta, 300); });
