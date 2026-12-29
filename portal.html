@@ -351,6 +351,29 @@ html[data-tema="claro"] #login .tema button[aria-pressed="true"]{background:#0B0
 html[data-tema="claro"] #login .btn.o{color:#0B0C10!important;border-color:#0B0C10!important}
 }
 </style>
+
+<style id="login-computador">
+/* computador: tela dividida – marca à esquerda, login à direita */
+#login .lg-info{display:none}
+@media (min-width:821px){
+ #login,html[data-tema="claro"] #login{flex-direction:row!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;padding:0!important;min-height:100vh}
+ #login .lg-l,html[data-tema="claro"] #login .lg-l{flex:1 1 52%;margin:0!important;width:auto!important;max-width:none!important;min-height:100vh;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:34px!important;padding:56px clamp(32px,5vw,80px)!important;border:0!important;border-radius:0!important;box-shadow:none!important;position:relative!important;overflow:hidden!important;isolation:isolate;
+   background:radial-gradient(60% 45% at 30% 100%,rgba(229,9,20,.16) 0%,transparent 70%),radial-gradient(70% 55% at 80% 0%,rgba(47,123,255,.16) 0%,transparent 70%),radial-gradient(90% 70% at 50% 40%,#17191F 0%,#07080B 75%)!important;border-right:3px solid #E8B93F!important}
+ #login .lg-l::before,html[data-tema="claro"] #login .lg-l::before{content:"";display:block!important;position:absolute;inset:0;z-index:-1;background-image:var(--hex);background-size:46px 82px;opacity:.10;-webkit-mask-image:radial-gradient(80% 70% at 50% 45%,transparent 25%,#000 85%);mask-image:radial-gradient(80% 70% at 50% 45%,transparent 25%,#000 85%)}
+ #login .lg-l::after,html[data-tema="claro"] #login .lg-l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px!important;background:linear-gradient(90deg,#8A0409,#E50914 50%,#8A0409)!important;box-shadow:0 -2px 0 #F7C23B}
+ #login .lg-logo,html[data-tema="claro"] #login .lg-logo{width:min(460px,80%)!important;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6))!important}
+ #login .lg-info,html[data-tema="claro"] #login .lg-info{display:block;max-width:520px;text-align:left}
+ #login .lg-tit{margin:0 0 24px!important;max-width:none!important;font-family:'MontX','Montserrat',Inter,Arial,sans-serif;font-style:italic;font-weight:900;font-size:clamp(30px,2.7vw,44px)!important;line-height:1.1!important;background:linear-gradient(180deg,#FFFFFF 0%,#EEF0F4 55%,#BFC4CE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
+ .lg-tit em{background:linear-gradient(180deg,#FFE58A,#F7C23B 45%,#C9890F);-webkit-background-clip:text;background-clip:text}
+ .lg-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ #login .lg-lista li{display:flex;align-items:center;gap:14px;color:#D6D8DF;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.4}
+ #login .lg-lista span{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #F7C23B;color:#fff;font-weight:800;font-size:14px;box-shadow:0 0 12px rgba(255,190,40,.45);background:#0B0C10}
+ #login .lg-r,html[data-tema="claro"] #login .lg-r{flex:1 1 48%;margin:0!important;display:flex!important;align-items:center;justify-content:center;padding:48px clamp(24px,4vw,64px)!important;min-height:100vh}
+ #login .lg-card{width:min(440px,100%)!important}
+ html[data-tema="claro"] #login .lg-r{background:radial-gradient(70% 60% at 50% 30%,#FFFFFF 0%,#EEF0F4 100%)!important}
+ html[data-tema="claro"] #login .lg-card{border:3px solid #0B0C10!important;border-radius:24px!important;box-shadow:0 24px 50px rgba(20,20,30,.14)!important}
+}
+</style>
 </head>
 <body>
 
@@ -432,6 +455,14 @@ textarea.in{min-height:90px;resize:vertical}
   <div class="lg-l">
     <img class="lg-logo" src="img/logos.webp" alt="MatarazzoX Tecnologia e Nova F5 Telecom" width="1049" height="634">
     <h1 class="sr-only">Área do cliente – Gestão de serviços de segurança eletrônica</h1>
+    <div class="lg-info" aria-hidden="false">
+      <p class="lg-tit">Gestão de serviços de <em>segurança</em> eletrônica</p>
+      <ul class="lg-lista">
+        <li><span>1</span>Abra chamados com fotos e acompanhe cada etapa</li>
+        <li><span>2</span>Aprove orçamentos em PDF com tudo registrado</li>
+        <li><span>3</span>Consulte ordens de serviço, visitas e histórico</li>
+      </ul>
+    </div>
   </div>
   <div class="lg-r">
     <form class="lg-card" id="lgForm">
