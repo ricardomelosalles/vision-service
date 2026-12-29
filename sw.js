@@ -1,7 +1,7 @@
 // Vision Service – service worker do protótipo
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const VERSAO = 'vs-v40';
-const ARQUIVOS = ['./', 'index.html', 'portal.html', 'celular.js', 'manifest.webmanifest', 'img/entrada.webp', 'img/logos.webp', 'img/mx_logo.webp', 'img/f5_logo.webp', 'img/hero.webp', 'img/m_dash.webp', 'img/login_arte_alta.webp', 'img/login_topo.webp', 'img/login_pe.webp', 'img/svc_cftv.webp', 'img/svc_alarmes.webp', 'img/svc_manutencao.webp', 'img/svc_redes.webp', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/maskable-512-v2.png', 'icons/apple-touch-icon-v2.png'];
+const VERSAO = 'vs-v41';
+const ARQUIVOS = ['./', 'index.html', 'portal.html', 'celular.js', 'manifest.webmanifest', 'img/entrada.webp', 'img/logos.webp', 'img/mx_logo.webp', 'img/f5_logo.webp', 'img/hero.webp', 'img/m_dash.webp', 'img/login_arte_alta.webp', 'img/login_painel.webp', 'img/login_topo.webp', 'img/login_pe.webp', 'img/svc_cftv.webp', 'img/svc_alarmes.webp', 'img/svc_manutencao.webp', 'img/svc_redes.webp', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/maskable-512-v2.png', 'icons/apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

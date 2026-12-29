@@ -451,6 +451,13 @@ html[data-tema="claro"] #login .versao{color:#0B0C10;border-color:#0B0C10}
  #login .lg-r,html[data-tema="claro"] #login .lg-r{padding:8vh 3.4vw 0!important}
  #login .lg-card{width:100%!important;max-width:none!important;zoom:1.24}
 }
+@media (min-width:821px) and (max-aspect-ratio:999/1000){
+ /* tela alta: a metade preta é exatamente a imagem enviada (com o logo verdadeiro no lugar) */
+ #login .lg-l,html[data-tema="claro"] #login .lg-l{flex:0 0 min(50vw,calc(100vh*431/1870))!important;width:min(50vw,calc(100vh*431/1870))!important;background:#000 url("img/login_painel.webp") center top/100% auto no-repeat!important;border-right:0!important}
+ #login .lg-l::before,#login .lg-l::after{display:none!important}
+ #login .lg-l>*:not(.sr-only){visibility:hidden!important}
+ #login .lg-arte,#login .lg-serv,#login .lg-pe{display:none!important}
+}
 </style>
 </head>
 <body>
