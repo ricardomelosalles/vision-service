@@ -1,7 +1,7 @@
 // Vision Service – service worker do protótipo
 // Guarda o app no aparelho para abrir rápido e funcionar sem internet.
-const VERSAO = 'vs-v15';
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'img/login.jpg', 'img/mx.jpg', 'img/f5.jpg', 'img/mx_t.png', 'img/f5_dark.png', 'img/poster.webp',
+const VERSAO = 'vs-v16';
+const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'img/login.jpg', 'img/mx.jpg', 'img/f5.jpg', 'img/mx_t.png', 'img/f5_dark.png', 'fonts/montserrat-latin-800-italic.woff2', 'fonts/montserrat-latin-900-italic.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
