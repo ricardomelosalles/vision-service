@@ -428,6 +428,30 @@ html[data-tema="claro"] #login .versao{color:#0B0C10;border-color:#0B0C10}
  #login .lg-lista{gap:10px!important}
 }
 </style>
+<style id="login-alto">
+/* computador em tela alta (como no celular em "versão de computador"): proporções iguais à referência aprovada */
+@media (min-width:821px){
+ #login .lg-l,html[data-tema="claro"] #login .lg-l{flex:1 1 50%!important}
+ #login .lg-r,html[data-tema="claro"] #login .lg-r{flex:1 1 50%!important}
+}
+@media (min-width:821px) and (max-aspect-ratio:999/1000){
+ #login .lg-l,html[data-tema="claro"] #login .lg-l{--px:2.2vw;padding:8.3vh var(--px) 0!important;gap:0!important}
+ #login .lg-logo,html[data-tema="claro"] #login .lg-logo{width:86%!important;max-width:none!important}
+ #login .lg-info{width:100%;max-width:none!important;margin-top:1.3vh}
+ #login .lg-tit{font-size:3.3vw!important;margin:0 0 2.2vh!important}
+ #login .lg-lista{gap:1.2vh!important}
+ #login .lg-lista li{font-size:1.5vw!important;letter-spacing:-.02em;color:#fff!important;font-weight:600!important;gap:1.7vw!important;line-height:1.25!important}
+ #login .lg-lista span{width:4.3vw!important;height:4.3vw!important;font-size:2vw!important;font-weight:800!important;border-width:2px!important}
+ #login .lg-arte{margin:4vh calc(-1*var(--px)) 0!important}
+ #login .lg-pe{aspect-ratio:841/470!important;margin-top:auto!important}
+ #login .lg-serv{margin:0 1vw 1.3vh!important;padding:1.2vw .9vw 1.3vw!important;gap:.8vw!important}
+ #login .lg-serv img{width:100%!important;max-width:none!important;margin:-.6vw 0}
+ #login .lg-serv span{padding:.45vw 1.2vw!important;margin-top:-.2vw!important;border-radius:999px}
+ #login .lg-serv li span{font-size:min(2vw,17cqi)}
+ #login .lg-r,html[data-tema="claro"] #login .lg-r{padding:8vh 3.4vw 0!important}
+ #login .lg-card{width:100%!important;max-width:none!important;zoom:1.24}
+}
+</style>
 </head>
 <body>
 
