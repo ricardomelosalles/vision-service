@@ -1652,7 +1652,7 @@ H?.ready?H.ready(start):start(H?.data??{});
 </script>
 <script>
 {
- if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  let ev=null;const b=document.getElementById('btnInstalar');
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.classList.remove('hide')});
  b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.classList.add('hide')});
