@@ -168,6 +168,110 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .chkv{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:4px 18px}
 .chkv li{font-size:14px;overflow-wrap:anywhere}.chkv li.ok{color:var(--green);font-weight:600}.chkv li.no{color:var(--mute)}
 </style>
+<style id="tema-arte">
+/* ================= TEMA DA ARTE: todo o portal escuro, prata, ouro, azul elétrico e vermelho F5 ================= */
+:root{color-scheme:dark;--paper:#07080B;--card:#111319;--card2:#0D0F14;--ink:#F2F3F6;--soft:#A9ADB9;--mute:#7C808C;--bd:#262933;--goldt:#F7C23B;--gold:#F7C23B;--green:#3CCB7F;--blue:#4C8DFF;--amber:#F2A93B}
+.osdoc,.pdf,.sigw{color-scheme:light;--card:#fff;--ink:#17181D;--soft:#5B5E69;--mute:#8A8D97;--bd:#E1E2E7;--goldt:#8A6512;--green:#22774A;--blue:#2B5FB3;--amber:#B26B12;color:var(--ink)}
+body{background:#07080B}
+#app main,#app .main,#view{background:transparent}
+#app{background:radial-gradient(60% 40% at 100% 0%,rgba(47,123,255,.10) 0%,transparent 70%),radial-gradient(50% 35% at 0% 100%,rgba(229,9,20,.07) 0%,transparent 70%),#07080B;position:relative;isolation:isolate}
+#app::before{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--hex);background-size:46px 82px;opacity:.045;pointer-events:none}
+/* topo */
+.top{background:rgba(9,10,14,.88)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(247,194,59,.28)!important;box-shadow:0 1px 0 rgba(0,0,0,.6)}
+.crumb{color:var(--soft)}.crumb b{color:#fff}
+.top .menu,.bell{background:#171A22!important;color:#F2F3F6;border:1px solid #2A2E39!important}
+.proto{background:rgba(247,194,59,.10)!important;color:#F7C23B!important;border:1px solid rgba(247,194,59,.35)!important}
+.me b{color:#fff}.me small{color:var(--soft)}
+/* cartões */
+.box,.kpi{background:linear-gradient(180deg,#14161D 0%,#0E1015 100%)!important;border:1px solid #242833!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px rgba(0,0,0,.35)!important}
+.box:hover,.kpi:hover{border-color:rgba(247,194,59,.35)!important}
+.kpi{border-left:4px solid var(--kc,#F7C23B)!important}
+.kpi.a{--kc:#F2A93B}.kpi.b{--kc:#4C8DFF}.kpi.g{--kc:#3CCB7F}
+.kpi small,.kpi span{color:var(--soft)}
+.kpi b,.kpi strong{color:#fff}
+.kpi .ic{background:radial-gradient(circle at 50% 35%,#1F2129 0%,#07080B 75%)!important;border:2px solid var(--kc,#F7C23B);color:#fff!important;border-radius:50%!important;box-shadow:0 0 14px color-mix(in srgb,var(--kc,#F7C23B) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--kc,#F7C23B) 25%,transparent)}
+.box h2{color:#fff}.box h2 .r{color:var(--soft)}
+.box.dica{background:#0B0D12!important}
+.h p{color:var(--soft)}
+.h h1{background:linear-gradient(180deg,#FFFFFF 0%,#EEF0F4 55%,#BFC4CE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
+.secao{color:#F7C23B!important;border-top-color:#22252E!important;font-family:'MontX','Montserrat',Inter,sans-serif;font-style:italic;font-weight:800;letter-spacing:.02em}
+.hint{color:var(--soft)}
+label{color:#D6D8DF}
+/* campos */
+.in,.filters select,.osi input,.items td input{background:#0B0C10!important;border:1px solid #2E323D!important;color:#F2F3F6!important}
+.in::placeholder,.osi input::placeholder{color:#6F7380}
+.in:focus,.filters select:focus,.osi input:focus{border-color:#F7C23B!important;box-shadow:0 0 0 3px rgba(247,194,59,.2)!important;outline:none}
+.osi input.achou{border-color:#3CCB7F!important;background:rgba(60,203,127,.08)!important}
+.osi input.nao{border-color:#E5484D!important;background:rgba(229,72,77,.08)!important}
+.osi .rm button{background:#1A1D25!important;color:#fff;border:1px solid #2E323D!important}
+.drop{background:rgba(247,194,59,.05)!important;border:2px dashed rgba(247,194,59,.55)!important;color:#F2F3F6}
+.drop small{color:var(--soft)}
+/* botões */
+.btn.g{background:#171A22!important;color:#F2F3F6!important;border:1px solid rgba(247,194,59,.35)!important}
+.btn.g:hover{background:#1F2330!important;border-color:#F7C23B!important}
+.btn.o{background:transparent!important;color:#F7C23B!important;border:1px solid #F7C23B!important}
+.btn.no{background:transparent!important;color:#FF6B6E!important;border:1px solid #E5484D!important}
+.btn.ok{box-shadow:0 0 14px rgba(60,203,127,.25)}
+.btn.p{box-shadow:0 0 16px rgba(247,194,59,.28)}
+/* tabelas e listas */
+th{background:#0B0D12!important;color:#9EA2AE!important;text-transform:uppercase;letter-spacing:0;font-size:11px!important;border-bottom:1px solid #2A2E39!important}
+td{border-bottom:1px solid #1E2129!important;color:#E7E8EC}
+td b{color:#fff}
+tr.click:hover td{background:rgba(247,194,59,.06)!important}
+.list .it,.notif .it,.legend div{border-bottom:1px solid #1E2129!important}
+.av{box-shadow:0 0 0 2px rgba(247,194,59,.5)}
+/* etiquetas de situação */
+.p-red{background:rgba(229,9,20,.16)!important;color:#FF7378!important;box-shadow:inset 0 0 0 1px rgba(229,9,20,.4)}
+.p-amb{background:rgba(242,169,59,.14)!important;color:#F7BE66!important;box-shadow:inset 0 0 0 1px rgba(242,169,59,.38)}
+.p-blu{background:rgba(76,141,255,.15)!important;color:#8DB6FF!important;box-shadow:inset 0 0 0 1px rgba(76,141,255,.4)}
+.p-grn{background:rgba(60,203,127,.14)!important;color:#6EDC9F!important;box-shadow:inset 0 0 0 1px rgba(60,203,127,.38)}
+.p-gry{background:rgba(255,255,255,.07)!important;color:#C4C7D0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+/* filtros, abas, gráficos */
+.seg,.tabs button span,.bars i{background:#1C1F27!important}
+.seg button{color:var(--soft)}
+.seg button.on,.seg .on{background:linear-gradient(180deg,#F2C75C,#C9952A)!important;color:#141416!important}
+.tabs button{color:var(--soft)}.tabs button.on{color:#fff;border-color:#F7C23B!important}
+.donut .d div{background:#111319!important;box-shadow:0 0 0 4px #111319!important;color:#fff}
+.donut .d div small{color:var(--soft)}
+.tl li::before{background:#2A2D36!important}
+.tl li i{background:#3A3D47!important;border-color:#111319!important;box-shadow:0 0 0 1px #4A4E5A!important}
+.tl li.now i{background:#F7C23B!important;box-shadow:0 0 10px rgba(247,194,59,.7)!important}
+.mail span{background:#1A1D25!important;color:#F2F3F6}
+.mail button{background:#2A2D36!important;color:#fff}
+/* checklist e perfis */
+.ck{background:#0E1015!important;border-color:#2A2E39!important;color:#E7E8EC}
+.ck:has(input:checked){background:rgba(247,194,59,.10)!important;border-color:#F7C23B!important}
+.chip{background:#0E1015!important;border-color:#2E323D!important;color:#F2F3F6}
+.chip .ci{color:#F7C23B!important}
+.chip.on{background:rgba(247,194,59,.12)!important;box-shadow:0 0 0 1px #F7C23B inset,0 0 14px rgba(255,190,40,.25)!important}
+/* janelas */
+.ov{background:rgba(3,4,6,.72)!important;backdrop-filter:blur(3px)}
+.md{background:#111319!important;color:#F2F3F6;border:1px solid rgba(247,194,59,.35);box-shadow:0 0 30px rgba(247,194,59,.15),0 30px 80px rgba(0,0,0,.6)!important}
+.md-h{background:#111319!important;border-bottom:1px solid #262933!important}
+.md-h h3{color:#fff}
+.md-h .x{background:#1A1D25!important;color:#fff}
+.md-f{background:#0D0F14!important;border-top:1px solid #262933!important}
+.toast{background:#111319!important;border:1px solid rgba(247,194,59,.4);border-left:5px solid #F7C23B!important;box-shadow:0 0 20px rgba(247,194,59,.2),0 12px 30px rgba(0,0,0,.5)!important}
+/* documentos continuam em papel branco */
+.osdoc,.pdf{background:#fff!important}
+.osdoc td,.pdf td{color:#17181D;border-bottom:1px solid #EEEFF2!important}
+.osdoc th,.pdf th{background:#F4F5F7!important;color:#5B5E69!important;text-transform:none;letter-spacing:0;font-size:12px!important;border-bottom:1px solid #E1E2E7!important}
+.osdoc td b,.pdf td b{color:#17181D}
+.osdoc .pill.p-grn,.pdf .pill.p-grn{background:#DDF1E4!important;color:#1B5634!important}
+.osdoc .pill.p-blu,.pdf .pill.p-blu{background:#DDE8F8!important;color:#204A8A!important}
+.osdoc .pill.p-amb,.pdf .pill.p-amb{background:#FCEBCF!important;color:#6E4309!important}
+.osdoc .pill.p-red,.pdf .pill.p-red{background:#FDE3E2!important;color:#8A0D08!important}
+.osdoc .pill.p-gry,.pdf .pill.p-gry{background:#ECEDF1!important;color:#454852!important}
+.osdoc .tots,.pdf .tots{color:#17181D}
+.chkv li.ok{color:#22774A}
+/* ícones do topo */
+.top .menu path,.bell path{stroke:#F2F3F6}
+/* menu lateral */
+.side{background:linear-gradient(180deg,#0E0F14 0%,#07080B 100%)!important}
+.nav{color:#C9CBD3}
+.nav:hover{background:rgba(247,194,59,.08)!important;color:#fff}
+</style>
+
 </head>
 <body>
 
@@ -1100,7 +1204,7 @@ let impDados=null;
 function abrirImport(){
  impDados=null;
  modal('Importar ordens de serviço',`<p style="margin:0 0 12px">Traga as O.S. do sistema anterior a partir de uma planilha <b>Excel (.xlsx)</b> ou <b>CSV</b>.</p>
- <div class="box" style="margin:0 0 14px;background:#F7F8FA"><p style="margin:0 0 6px;font-weight:600">Como a planilha deve estar</p><ul style="margin:0;padding-left:20px;color:var(--soft);font-size:14px">
+ <div class="box dica" style="margin:0 0 14px"><p style="margin:0 0 6px;font-weight:600">Como a planilha deve estar</p><ul style="margin:0;padding-left:20px;color:var(--soft);font-size:14px">
  <li>Uma linha para cada item da O.S. (O.S. com 3 itens = 3 linhas com o mesmo número).</li>
  <li>Colunas reconhecidas: Número, Data, Cliente, Técnico, Tipo, Situação, Equipamento, Defeito, Serviço, Código, Descrição, Quantidade, Valor unitário, Total e Garantia.</li>
  <li>Só o número é obrigatório, mais a descrição com valor ou o total da O.S.</li></ul>
