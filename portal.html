@@ -400,25 +400,25 @@ html[data-tema="claro"] #login .versao{color:#0B0C10;border-color:#0B0C10}
   background:url("img/login_topo.webp") center top/100% auto no-repeat,radial-gradient(90% 70% at 50% 40%,#12141A 0%,#050608 75%)!important}
  #login .lg-l::after{display:none!important}
  #login .lg-logo,html[data-tema="claro"] #login .lg-logo{width:min(460px,80%,36vh)!important}
- #login .lg-arte{display:block;flex:0 0 auto;margin:clamp(8px,2vh,60px) calc(-1*var(--px)) 0;align-self:stretch;aspect-ratio:841/402;
-  background:url("img/login_arte.webp") center/100% 100% no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 50px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 50px),transparent)}
- #login .lg-serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;align-self:stretch;margin:-34px calc(-1*var(--px) + 12px) 0;padding:0;position:relative}
+ #login .lg-arte{display:block;flex:0 0 auto;margin:clamp(0px,1vh,40px) calc(-1*var(--px)) 0;align-self:stretch;aspect-ratio:640/780;order:1;
+  background:url("img/login_arte_alta.webp") center/100% 100% no-repeat;
+  }
+ #login .lg-serv{order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;align-self:stretch;margin:0 calc(-1*var(--px) + 14px) 22px;padding:14px 10px 16px;position:relative;background:linear-gradient(180deg,#101218,#08090C);border:1px solid rgba(247,194,59,.18);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
  #login .lg-serv li{container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
  #login .lg-serv img{display:block;width:min(100%,150px);aspect-ratio:1;height:auto}
  #login .lg-serv span{display:block;max-width:100%;margin-top:-6px;padding:6px clamp(5px,6cqi,10px);border:2px solid #F7C23B;border-radius:999px;background:#0B0C10;color:#fff;
   font:800 clamp(9px,min(1.35vw,12cqi),21px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-align:center;
   box-shadow:0 0 14px rgba(247,194,59,.45),inset 0 0 8px rgba(247,194,59,.25)}
- #login .lg-pe{display:block;flex:0 0 auto;margin:auto calc(-1*var(--px)) 0;align-self:stretch;aspect-ratio:841/250;
+ #login .lg-pe{order:2;display:block;flex:0 0 auto;margin:auto calc(-1*var(--px)) 0;align-self:stretch;aspect-ratio:841/250;
   background:url("img/login_pe.webp") center bottom/cover no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent)}
 }
 @media (min-width:821px) and (min-aspect-ratio:1/1){
  #login .lg-l,html[data-tema="claro"] #login .lg-l{height:100vh;min-height:620px!important;padding-top:clamp(28px,5vh,64px)!important}
  #login .lg-arte{display:none}
- #login .lg-serv{margin-top:auto}
- #login .lg-serv img{width:min(100%,120px,15vh)}
- #login .lg-pe{margin-top:0;aspect-ratio:auto;height:clamp(60px,12vh,150px)}
+ #login .lg-serv{margin-bottom:clamp(10px,2vh,22px);padding:10px 10px 12px}
+ #login .lg-serv img{width:min(100%,110px,13vh)}
+ #login .lg-pe{aspect-ratio:auto;height:clamp(50px,9vh,130px)}
 }
 @media (min-width:821px) and (min-aspect-ratio:1/1) and (max-height:940px){
  #login .lg-logo,html[data-tema="claro"] #login .lg-logo{width:min(460px,80%,30vh)!important}
