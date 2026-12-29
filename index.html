@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
 .sb-lk{position:relative}
 .sb-lk::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#F7C23B,transparent);box-shadow:0 0 10px rgba(255,200,70,.7)}
-.sb-cr{width:100%;max-width:200px;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.sb-cr{width:100%;max-width:210px;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .sb-div{box-shadow:0 0 8px rgba(255,200,70,.7)}
 .nav.on{box-shadow:0 0 0 1px rgba(255,214,110,.55),0 0 16px rgba(255,190,40,.35)!important}
 .hero{background:
@@ -786,7 +786,7 @@ function side(){
  const p=PERFIS.find(x=>x.id===me);
  const cnt={orcs:me==='filial'?scope().filter(t=>t.orc?.st==='pendente').length:me==='regional'?scope().filter(t=>t.orc?.st==='pendente').length:S.tickets.filter(t=>t.orc?.st==='pendente').length,
   aprov:scope().filter(t=>t.orc?.st==='pendente').length,fila:S.tickets.filter(t=>!['concluida','recusado'].includes(t.st)).length,minhas:scope().filter(t=>t.st!=='concluida').length};
- $('#side').innerHTML=`<div class="sb-lk"><img class="sb-cr" src="img/logos_cromo.webp" alt="MatarazzoX Tecnologia e Nova F5 Telecom" width="365" height="340"></div>`+
+ $('#side').innerHTML=`<div class="sb-lk"><img class="sb-cr" src="img/logos.webp" alt="MatarazzoX Tecnologia e Nova F5 Telecom" width="1049" height="634"></div>`+
  NAV[me].map(([k,l,i])=>`<button class="nav${view===k?' on':''}" data-v="${k}">${ico(i)}<span class="lb">${l}</span>${cnt[k]?`<span class="n">${cnt[k]}</span>`:''}</button>`).join('')+
  `<div class="who"><b>${p.nome}</b>${p.sub}<button id="sair">Trocar perfil</button></div>`;
  $('#meBox').innerHTML=`<span class="av">${p.ini}</span><div><b>${esc(p.nome)}</b><span>${esc(p.sub)}</span></div>`;
@@ -930,7 +930,7 @@ V.relatorio=()=>{
  const a=scope(),ab=a.filter(open);
  const txt=relTxt();
  return `<div class="h"><div><h1>Relatório da regional</h1><p>Pronto para enviar à supervisão.</p></div><div class="act"><button class="btn p" id="copyRel">Copiar relatório</button></div></div>
- <div class="pdf box" style="padding:0"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx_t.png" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_dark.png" alt="Nova F5 Telecom"></span><span style="margin-left:auto;font-weight:500;font-size:13px">Relatório • Regional PE</span></div><div class="pdf-b">
+ <div class="pdf box" style="padding:0"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx_logo.webp" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_logo.webp" alt="Nova F5 Telecom"></span><span style="margin-left:auto;font-weight:500;font-size:13px">Relatório • Regional PE</span></div><div class="pdf-b">
  <h4>Situação das filiais • ${fd(nowStr())}</h4><p class="m">Chamados abertos, criticidade e equipamentos com problema</p>
  <div class="kpis"><div class="kpi"><span>Abertos</span><b>${ab.length}</b></div><div class="kpi"><span>Críticos</span><b>${ab.filter(t=>t.prio==='Crítica').length}</b></div><div class="kpi a"><span>Aguardando aprovação</span><b>${a.filter(t=>t.orc?.st==='pendente').length}</b></div></div>
  ${table(sortCrit(ab),[['Ordem',t=>''],C.fil,C.oc,C.pr,C.st],false).replace(/<td data-l="Ordem"><\/td>/g,(()=>{let i=0;return()=>`<td data-l="Ordem">${pad(++i)}</td>`})())}
@@ -1101,7 +1101,7 @@ V.osver=()=>{
  const f=fil(o.cli),dono=me==='dono';
  const pr=o.itens.filter(i=>/^[CGMRF]/i.test(i[0])),sv=o.itens.filter(i=>!/^[CGMRF]/i.test(i[0]));
  return `<div class="h"><div><p style="margin:0 0 4px"><button class="btn g" data-osback style="min-height:36px;padding:6px 12px">‹ Voltar</button></p><h1>O.S. ${osNum(o)}</h1><p>${esc(f.cli==='Outros'?f.nome:'Atacadão • Filial '+o.cli+' – '+f.nome)}</p></div><div class="act">${dono&&o.st!=='Concluída'?`<button class="btn ok" data-osconc="${o.n}">Marcar como concluída</button>`:''}<button class="btn o" data-osmail="${o.n}">Enviar por e-mail</button><button class="btn o" data-oscopy="${o.n}">Copiar resumo</button></div></div>
- <div class="osdoc"><div class="hd"><div class="brand"><span class="lk2"><img class="mx" src="img/mx_t.png" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_dark.png" alt="Nova F5 Telecom"></span></div><div class="num"><small>ORDEM DE SERVIÇO</small><b>Nº ${osNum(o)}</b></div></div>
+ <div class="osdoc"><div class="hd"><div class="brand"><span class="lk2"><img class="mx" src="img/mx_logo.webp" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_logo.webp" alt="Nova F5 Telecom"></span></div><div class="num"><small>ORDEM DE SERVIÇO</small><b>Nº ${osNum(o)}</b></div></div>
  <div class="bd">
   <div class="info">
    <div><span>Cliente</span><b>${esc(f.cli==='Outros'?f.nome:'Atacadão')}</b></div>
@@ -1112,7 +1112,7 @@ V.osver=()=>{
    <div><span>Tipo</span><b>${esc(o.tipo)}</b></div>
    <div><span>Situação</span><b><span class="pill ${OSST[o.st]}">${o.st}</span></b></div>
    <div><span>Garantia</span><b>${esc(o.gar)}</b></div>
-   <div><span>Início e término</span><b>${o.ini||'–'} às ${o.fim||'–'}${dur(o)?` • ${dur(o)}`:''}</b></div>
+   <div><span>Início e término</span><b>${o.ini?`${o.ini} às ${o.fim||'–'}${dur(o)?` • ${dur(o)}`:''}`:'–'}</b></div>
   </div>
   ${o.imp?'<p class="hint" style="margin:-6px 0 14px">O.S. importada do sistema anterior.</p>':''}
   <div class="tx"><span>Equipamento</span><p>${esc(o.equip)||'–'}</p></div>
@@ -1328,7 +1328,7 @@ const close=()=>$('#modal').innerHTML='';
 function pdf(t){
  const f=fil(t.fil),o=t.orc;
  const canDecide=o.st==='pendente'&&(me==='adm'||(me==='filial'&&f.cli!=='Atacadão'));
- const body=`<div class="pdf"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx_t.png" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_dark.png" alt="Nova F5 Telecom"></span></div><div class="pdf-b">
+ const body=`<div class="pdf"><div class="pdf-h"><span class="lk2"><img class="mx" src="img/mx_logo.webp" alt="MatarazzoX Tecnologia"><span class="vd"></span><img class="f5" src="img/f5_logo.webp" alt="Nova F5 Telecom"></span></div><div class="pdf-b">
  <h4>PROPOSTA COMERCIAL</h4><p class="m">${o.n} / 2026 | ${t.id}<br><b style="color:var(--ink)">Cliente: ${esc(f.cli==='Outros'?f.nome:'Atacadão • Filial '+t.fil+' – '+f.uf)}</b><br>Emitido em ${fd(o.em)} • Validade: ${o.val} dias</p>
  <table><thead><tr><th>Descrição</th><th class="qt">Qtd.</th><th style="text-align:right">Total</th></tr></thead><tbody>${o.itens.map(([d,q,v])=>`<tr><td>${esc(d)}</td><td class="qt">${q}</td><td style="text-align:right">${brl(q*v)}</td></tr>`).join('')}</tbody></table>
  <div class="tot"><span>TOTAL</span><span>${brl(total(o))}</span></div>
