@@ -36,7 +36,7 @@ Na tela de entrada, escolha o perfil e toque em **Entrar**. Para mudar, use **Tr
   - Reconhece colunas como Número, Data, Cliente, Técnico, Situação, Equipamento, Código, Descrição, Quantidade, Valor unitário e Total, mesmo com nomes parecidos (ex.: "OS", "Dt. Emissão", "Qtde", "Vl. Unit.").
   - Mostra uma prévia antes de gravar; ignora números que já existem; cadastra clientes e técnicos novos; a numeração continua depois do maior número importado.
   - O botão **Baixar planilha modelo** gera um exemplo no formato certo.
-- **Restaurar exemplo** (fim da lista de O.S.) apaga o que foi criado na demonstração.
+- **Restaurar exemplo** (fim da lista de O.S.) apaga tudo o que foi criado na demonstração, inclusive chamados e orçamentos, depois de confirmar.
 
 ## Roteiro sugerido para a videoconferência
 
